@@ -45,8 +45,8 @@ export function LoginPanel({ form, loading, onFormChange, onSubmit }: LoginPanel
         </button>
       </form>
 
-      <p className='auth-swtich'>
-        Nie masz jeszcze konta? <Link to="/register">Uwtorz konto</Link>
+      <p className='auth-switch'>
+        Nie masz jeszcze konta? <Link to="/register">Utworz konto</Link>
       </p>
 
     </section>

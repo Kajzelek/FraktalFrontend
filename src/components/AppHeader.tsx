@@ -7,6 +7,13 @@ type AppHeaderProps = {
 }
 
 export function AppHeader({ user, onLogout }: AppHeaderProps) {
+
+  const displayName = user
+    ? `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim() ||
+    user.username ||
+    user.email
+    : ''
+
   return (
     <section className="topbar">
       <div>
@@ -17,7 +24,7 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
       {user && (
         <div className="user-box">
           <span>
-            {user.firstName} {user.lastName}
+            {displayName}
           </span>
           <small>{user.role === 'ROLE_ADMIN' ? 'Admin' : 'Student'}</small>
           <div className="header-actions">
