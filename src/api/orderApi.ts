@@ -26,3 +26,7 @@ export function failOrder(orderId: string, token: string) {
     method: 'PATCH',
   })
 }
+
+export function getMyOrder(orderId: string, token: string) {
+  return apiRequest<Order>(`/api/me/orders/${orderId}`, token)
+}
