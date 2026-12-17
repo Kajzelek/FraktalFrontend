@@ -1,3 +1,4 @@
+import { MathText } from '../components/MathText'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -203,7 +204,7 @@ export function AdminLessonsPage() {
                     {lesson.free ? 'Darmowa' : 'Płatna'}
                   </span>
                 </div>
-                {lesson.description && <p>{lesson.description}</p>}
+                <MathText text={lesson.description} />
                 <div className="course-meta">
                   <span>{lesson.durationMinutes ?? 0} min</span>
                   <span>{lesson.videoUrl ? 'Wideo' : 'Brak wideo'}</span>

@@ -1,5 +1,6 @@
 import { formatCoursePrice, formatDuration, pluralize } from '../utils/format'
 import { CourseCover } from './CourseCover'
+import { MathText } from './MathText'
 import type { CourseContent } from '../types/course'
 
 type CourseDetailProps = {
@@ -92,7 +93,7 @@ export function CourseDetail({
                         {lesson.locked && <span className="status locked">Po zakupie</span>}
                         {lesson.free && !lesson.locked && <span className="status free">Darmowa</span>}
                       </div>
-                      <p>{lesson.description}</p>
+                      <MathText text={lesson.description} />
                     </div>
 
                     <div className="lesson-actions">

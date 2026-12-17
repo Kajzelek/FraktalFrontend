@@ -1,3 +1,4 @@
+import { MathText } from './MathText'
 import type { FormEvent } from 'react'
 import type { LessonFormRequest } from '../types/lesson'
 
@@ -32,11 +33,22 @@ export function AdminLessonForm({
       <label>
         Opis
         <textarea
-          rows={3}
+          rows={5}
           value={value.description}
           onChange={(event) => onChange({ ...value, description: event.target.value })}
         />
+        <span className="field-hint">
+          Wzory wpisuj w LaTeX: w tekście <code>{'$x^2 + 1$'}</code>, w osobnej linii <code>{'$$\\frac{a}{b}$$'}</code>. Zwykły
+          znak dolara zapisz jako <code>{'\\$'}</code>.
+        </span>
       </label>
+
+      {value.description && (
+        <div className="math-preview">
+          <span className="field-hint">Podgląd opisu</span>
+          <MathText text={value.description} as="div" />
+        </div>
+      )}
 
       <div className="lesson-options-grid">
         <label>
