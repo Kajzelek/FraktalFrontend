@@ -1,3 +1,4 @@
+import { formatDate } from '../utils/format'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getAdminCourses } from '../api/courseApi'
@@ -37,7 +38,7 @@ export function AdminUsersPage() {
       setCourses(courseList)
       setSelectedCourseId(courseList[0]?.id ?? '')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac uzytkownikow.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać użytkowników.')
     } finally {
       setLoading(false)
     }
@@ -45,7 +46,7 @@ export function AdminUsersPage() {
 
   async function handleGrantAccess(user: AdminUser) {
     if (!selectedCourseId) {
-      setError('Wybierz kurs przed nadaniem dostepu.')
+      setError('Wybierz kurs przed nadaniem dostępu.')
       return
     }
 
@@ -56,9 +57,9 @@ export function AdminUsersPage() {
     try {
       const enrollment = await grantCourseAccess(user.id, selectedCourseId, token)
       setSelectedUserId(null)
-      setSuccess(`Dostep do kursu "${enrollment.course.title}" zostal nadany uzytkownikowi ${getDisplayName(user)}.`)
+      setSuccess(`Dostęp do kursu "${enrollment.course.title}" został nadany użytkownikowi ${getDisplayName(user)}.`)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie nadac dostepu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się nadać dostępu.')
     } finally {
       setLoading(false)
     }
@@ -76,10 +77,10 @@ export function AdminUsersPage() {
       <div className="admin-heading-row">
         <div className="section-heading">
           <p className="eyebrow">Admin</p>
-          <h2>Uzytkownicy</h2>
+          <h2>Użytkownicy</h2>
         </div>
         <button type="button" className="secondary-button" onClick={() => navigate('/admin/courses')}>
-          Wroc do kursow
+          Wróć do kursów
         </button>
       </div>
 
@@ -96,15 +97,15 @@ export function AdminUsersPage() {
           <strong>{studentUsers.length}</strong>
         </article>
         <article>
-          <span>Admini</span>
+          <span>Administratorzy</span>
           <strong>{adminUsers.length}</strong>
         </article>
       </section>
 
       {loading && users.length === 0 ? (
-        <p className="muted">Ladowanie uzytkownikow...</p>
+        <p className="muted">Ładowanie użytkowników...</p>
       ) : users.length === 0 ? (
-        <p className="muted">Nie ma jeszcze uzytkownikow.</p>
+        <p className="muted">Nie ma jeszcze użytkowników.</p>
       ) : (
         <div className="admin-table">
           {users.map((user) => (
@@ -140,7 +141,7 @@ export function AdminUsersPage() {
                         Anuluj
                       </button>
                       <button type="button" disabled={loading || !selectedCourseId} onClick={() => void handleGrantAccess(user)}>
-                        Nadaj dostep
+                        Nadaj dostęp
                       </button>
                     </div>
                   </div>
@@ -154,7 +155,7 @@ export function AdminUsersPage() {
                   disabled={loading}
                   onClick={() => navigate(`/admin/users/${user.id}`)}
                 >
-                  Szczegoly
+                  Szczegóły
                 </button>
                 {user.role === 'ROLE_STUDENT' && (
                   <button
@@ -163,7 +164,7 @@ export function AdminUsersPage() {
                     disabled={loading || courses.length === 0}
                     onClick={() => startGrantAccess(user.id)}
                   >
-                    Nadaj dostep
+                    Nadaj dostęp
                   </button>
                 )}
               </div>
@@ -178,14 +179,4 @@ export function AdminUsersPage() {
 function getDisplayName(user: AdminUser) {
   const name = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim()
   return name || user.username || user.email
-}
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('pl-PL', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(value))
 }

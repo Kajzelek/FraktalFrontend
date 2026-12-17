@@ -11,7 +11,7 @@ type AdminBreadcrumbsProps = {
 
 export function AdminBreadcrumbs({ items }: AdminBreadcrumbsProps) {
   return (
-    <nav className="admin-breadcrumbs" aria-label="Sciezka admina">
+    <nav className="admin-breadcrumbs" aria-label="Ścieżka admina">
       {items.map((item, index) => (
         <span className="breadcrumb-item" key={`${item.label}-${index}`}>
           {item.to ? <Link to={item.to}>{item.label}</Link> : <span>{item.label}</span>}

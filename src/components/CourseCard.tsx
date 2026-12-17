@@ -1,3 +1,5 @@
+import { formatCoursePrice } from '../utils/format'
+import { CourseCover } from './CourseCover'
 import type { Course } from '../types/course'
 
 type CourseCardProps = {
@@ -12,11 +14,11 @@ export function CourseCard({ course, onOpen, onBuy }: CourseCardProps) {
 
   return (
     <article className="course-card">
-      <img src={course.thumbnailUrl} alt="" />
+      <CourseCover title={course.title} thumbnailUrl={course.thumbnailUrl} />
       <div className="course-body">
         <div className="course-meta">
           <span>{course.category}</span>
-          <span>{course.price === 0 ? 'Darmowy' : `${course.price.toFixed(2)} zl`}</span>
+          <span className="course-price">{course.hasAccess ? 'Kupiony' : formatCoursePrice(course.price)}</span>
         </div>
 
         <h3>{course.title}</h3>
@@ -24,7 +26,7 @@ export function CourseCard({ course, onOpen, onBuy }: CourseCardProps) {
 
         <div className="progress-row">
           <span>
-            Postep ({course.completedLessons}/{course.lessonsCount})
+            Postęp ({course.completedLessons}/{course.lessonsCount})
           </span>
           <strong>{Math.round(course.progressPercent)}%</strong>
         </div>
@@ -34,20 +36,20 @@ export function CourseCard({ course, onOpen, onBuy }: CourseCardProps) {
 
         <div className="course-actions">
           {canOpen && (
-            <button type="button" onClick={() => onOpen(course.id)}>
-              {course.hasAccess ? 'Kontynuuj' : 'Podglad'}
+            <button type="button" className={canBuy ? 'secondary-button' : undefined} onClick={() => onOpen(course.id)}>
+              {course.hasAccess ? 'Kontynuuj' : 'Podgląd'}
             </button>
           )}
 
           {canBuy && (
-            <button type="button" className={canOpen ? 'secondary-button' : undefined} onClick={() => onBuy(course.id)}>
+            <button type="button" className="accent-button" onClick={() => onBuy(course.id)}>
               Kup kurs
             </button>
           )}
 
           {!canOpen && !canBuy && (
             <button type="button" disabled>
-              Brak dostepu
+              Brak dostępu
             </button>
           )}
         </div>

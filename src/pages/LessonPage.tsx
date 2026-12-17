@@ -29,7 +29,7 @@ export function LessonPage() {
       setLesson(player)
       setCompleted(player.completed)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac lekcji.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać lekcji.')
     } finally {
       setLoading(false)
     }
@@ -47,7 +47,7 @@ export function LessonPage() {
       const progress = await completeLesson(lesson.lessonId, token)
       setCompleted(progress.completed)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zapisac postepu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zapisać postępu.')
     } finally {
       setLoading(false)
     }
@@ -62,7 +62,7 @@ export function LessonPage() {
   }
 
   if (!lesson) {
-    return <p className="muted">Ladowanie lekcji...</p>
+    return <p className="muted">Ładowanie lekcji...</p>
   }
 
   return (

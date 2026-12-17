@@ -27,7 +27,7 @@ export function DashboardCourseRow({
         {description && (
           <>
             <div className="progress-row">
-              <span>Postep</span>
+              <span>Postęp</span>
               <strong>{Math.round(course.progressPercent)}%</strong>
             </div>
             <div className="progress-track">
@@ -39,7 +39,7 @@ export function DashboardCourseRow({
       </div>
       <div className="admin-row-actions">
         <button type="button" className="secondary-button" onClick={() => onOpenCourse(course.id)}>
-          Szczegoly
+          Szczegóły
         </button>
         {onAction && actionLabel && (
           <button type="button" disabled={loading || actionDisabled} onClick={() => onAction(course)}>

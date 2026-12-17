@@ -42,7 +42,7 @@ export async function apiRequest<T>(path: string, token: string, options: Reques
 
 async function readErrorMessage(response: Response) {
 
-  const fallbackMessage = 'Nie udalo sie wykonac operacji.'
+  const fallbackMessage = 'Nie udało się wykonać operacji.'
 
   try {
     const body: unknown = await response.json()

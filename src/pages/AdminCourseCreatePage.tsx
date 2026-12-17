@@ -30,7 +30,7 @@ export function AdminCourseCreatePage() {
       await createCourse(form, token)
       navigate('/admin/courses')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie utworzyc kursu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się utworzyć kursu.')
     } finally {
       setLoading(false)
     }
@@ -48,7 +48,7 @@ export function AdminCourseCreatePage() {
       <AdminCourseForm
         value={form}
         loading={loading}
-        submitLabel="Utworz kurs"
+        submitLabel="Utwórz kurs"
         onChange={setForm}
         onSubmit={(event) => void handleSubmit(event)}
         onCancel={() => navigate('/admin/courses')}

@@ -44,7 +44,7 @@ export function AdminChaptersPage() {
       setForm({ ...emptyChapter, position: chapterList.length })
       setEditingChapterId(null)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac rozdzialow.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać rozdziałów.')
     } finally {
       setLoading(false)
     }
@@ -73,9 +73,9 @@ export function AdminChaptersPage() {
 
       setChapters(sortChapters(nextChapters))
       resetForm(nextChapters.length)
-      setSuccess(editing ? 'Rozdzial zostal zapisany.' : 'Rozdzial zostal dodany.')
+      setSuccess(editing ? 'Rozdział został zapisany.' : 'Rozdział został dodany.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zapisac rozdzialu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zapisać rozdziału.')
     } finally {
       setLoading(false)
     }
@@ -83,7 +83,7 @@ export function AdminChaptersPage() {
 
   async function handleDelete(chapter: Chapter) {
     const confirmed = window.confirm(
-      `Czy na pewno chcesz usunac rozdzial "${chapter.title}"? Tej operacji nie da sie cofnac.`,
+      `Czy na pewno chcesz usunąć rozdział "${chapter.title}"? Tej operacji nie da się cofnąć.`,
     )
 
     if (!confirmed) {
@@ -102,9 +102,9 @@ export function AdminChaptersPage() {
       if (editingChapterId === chapter.id) {
         resetForm(nextChapters.length)
       }
-      setSuccess('Rozdzial zostal usuniety.')
+      setSuccess('Rozdział został usunięty.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie usunac rozdzialu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się usunąć rozdziału.')
     } finally {
       setLoading(false)
     }
@@ -133,18 +133,18 @@ export function AdminChaptersPage() {
       <AdminBreadcrumbs
         items={[
           { label: 'Kursy', to: '/admin/courses' },
-          { label: course?.title ?? 'Rozdzialy' },
+          { label: course?.title ?? 'Rozdziały' },
         ]}
       />
 
       <div className="admin-heading-row">
         <div className="section-heading">
           <p className="eyebrow">Admin</p>
-          <h2>Rozdzialy</h2>
+          <h2>Rozdziały</h2>
           {course && <p className="muted">{course.title}</p>}
         </div>
         <button type="button" className="secondary-button" onClick={() => navigate('/admin/courses')}>
-          Wroc do kursow
+          Wróć do kursów
         </button>
       </div>
 
@@ -154,16 +154,16 @@ export function AdminChaptersPage() {
       <AdminChapterForm
         value={form}
         loading={loading}
-        submitLabel={editingChapterId ? 'Zapisz rozdzial' : 'Dodaj rozdzial'}
+        submitLabel={editingChapterId ? 'Zapisz rozdział' : 'Dodaj rozdział'}
         onChange={setForm}
         onSubmit={(event) => void handleSubmit(event)}
         onCancel={editingChapterId ? resetForm : undefined}
       />
 
       {loading && chapters.length === 0 ? (
-        <p className="muted">Ladowanie rozdzialow...</p>
+        <p className="muted">Ładowanie rozdziałów...</p>
       ) : chapters.length === 0 ? (
-        <p className="muted">Ten kurs nie ma jeszcze rozdzialow.</p>
+        <p className="muted">Ten kurs nie ma jeszcze rozdziałów.</p>
       ) : (
         <div className="admin-table">
           {sortChapters(chapters).map((chapter) => (
@@ -188,7 +188,7 @@ export function AdminChaptersPage() {
                   Edytuj
                 </button>
                 <button type="button" disabled={loading} onClick={() => void handleDelete(chapter)}>
-                  Usun
+                  Usuń
                 </button>
               </div>
             </article>

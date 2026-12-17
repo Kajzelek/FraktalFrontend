@@ -18,13 +18,13 @@ export function DashboardStats({
         <strong>{enrolledCoursesCount}</strong>
       </article>
       <article>
-        <span>Ukonczone lekcje</span>
+        <span>Ukończone lekcje</span>
         <strong>
           {completedLessons}/{allLessons}
         </strong>
       </article>
       <article>
-        <span>Sredni postep</span>
+        <span>Średni postęp</span>
         <strong>{averageProgress}%</strong>
       </article>
     </section>

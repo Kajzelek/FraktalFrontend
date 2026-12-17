@@ -15,7 +15,7 @@ export function MockPaymentPage() {
 
   async function handlePayment(action: 'success' | 'cancel' | 'fail') {
     if (!orderId) {
-      setError('Brak identyfikatora zamowienia.')
+      setError('Brak identyfikatora zamówienia.')
       return
     }
 
@@ -36,7 +36,7 @@ export function MockPaymentPage() {
         navigate(`/courses/${result.courseId}`, { replace: true })
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie obsluzyc platnosci.')
+      setError(err instanceof Error ? err.message : 'Nie udało się obsłużyć płatności.')
     } finally {
       setLoading(false)
     }
@@ -46,8 +46,8 @@ export function MockPaymentPage() {
     <section className="payment-panel">
       <div>
         <p className="eyebrow">Mock payment</p>
-        <h2>Platnosc testowa</h2>
-        <p className="muted">Zamowienie: {orderId ?? 'brak'}</p>
+        <h2>Płatność testowa</h2>
+        <p className="muted">Zamówienie: {orderId ?? 'brak'}</p>
       </div>
 
       {error && <div className="alert">{error}</div>}
@@ -61,7 +61,7 @@ export function MockPaymentPage() {
 
       <div className="payment-actions">
         <button type="button" disabled={loading || !orderId} onClick={() => void handlePayment('success')}>
-          Oplac i nadaj dostep
+          Opłać i nadaj dostęp
         </button>
         <button type="button" className="secondary-button" disabled={loading || !orderId} onClick={() => void handlePayment('cancel')}>
           Anuluj

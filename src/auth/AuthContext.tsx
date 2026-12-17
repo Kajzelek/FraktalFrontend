@@ -54,7 +54,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       localStorage.removeItem(TOKEN_STORAGE_KEY)
       setToken('')
       setUser(null)
-      setError(err instanceof Error ? err.message : 'Sesja wygasla. Zaloguj sie ponownie.')
+      setError(err instanceof Error ? err.message : 'Sesja wygasła. Zaloguj się ponownie.')
     } finally {
       setLoading(false)
     }
@@ -69,7 +69,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       localStorage.setItem(TOKEN_STORAGE_KEY, auth.token)
       setToken(auth.token)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zalogowac.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zalogować.')
       throw err
     } finally {
       setLoading(false)
@@ -88,7 +88,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       setError(
         err instanceof Error 
         ? err.message 
-        : 'Nie udalo sie utworzyc konta.',
+        : 'Nie udało się utworzyć konta.',
       ) 
       throw err
     } finally {

@@ -30,7 +30,7 @@ export function AdminLessonMaterialForm({
   return (
     <form className="admin-form material-form" onSubmit={onSubmit}>
       <label>
-        Tytul materialu
+        Tytuł materiału
         <input
           value={value.title}
           onChange={(event) => onChange({ ...value, title: event.target.value })}

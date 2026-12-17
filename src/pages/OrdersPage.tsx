@@ -1,3 +1,4 @@
+import { formatDate, formatPrice } from '../utils/format'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getMyOrders } from '../api/orderApi'
@@ -25,7 +26,7 @@ export function OrdersPage() {
     try {
       setOrders(await getMyOrders(token))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac historii zakupow.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać historii zakupów.')
     } finally {
       setLoading(false)
     }
@@ -35,30 +36,30 @@ export function OrdersPage() {
     <section className="orders-page">
       <div className="section-heading">
         <p className="eyebrow">Konto</p>
-        <h2>Historia zakupow</h2>
+        <h2>Historia zakupów</h2>
       </div>
 
       {error && <div className="alert">{error}</div>}
 
       <section className="dashboard-stats">
         <article>
-          <span>Wszystkie zamowienia</span>
+          <span>Wszystkie zamówienia</span>
           <strong>{orders.length}</strong>
         </article>
         <article>
-          <span>Oplacone</span>
+          <span>Opłacone</span>
           <strong>{paidOrders.length}</strong>
         </article>
         <article>
-          <span>Oczekujace</span>
+          <span>Oczekujące</span>
           <strong>{pendingOrders.length}</strong>
         </article>
       </section>
 
       {loading && orders.length === 0 ? (
-        <p className="muted">Ladowanie zakupow...</p>
+        <p className="muted">Ładowanie zakupów...</p>
       ) : orders.length === 0 ? (
-        <p className="muted">Nie masz jeszcze zadnych zakupow.</p>
+        <p className="muted">Nie masz jeszcze żadnych zakupów.</p>
       ) : (
         <div className="orders-list">
           {orders.map((order) => (
@@ -67,12 +68,12 @@ export function OrdersPage() {
                 <div className="lesson-title-line">
                   <h3>{order.courseTitle}</h3>
                   <span className={getStatusClassName(order.status)}>{getStatusLabel(order.status)}</span>
-                  {order.accessGranted && <span className="status done">Dostep aktywny</span>}
+                  {order.accessGranted && <span className="status done">Dostęp aktywny</span>}
                 </div>
                 <div className="course-meta">
-                  <span>{order.amount.toFixed(2)} zl</span>
+                  <span>{formatPrice(order.amount)}</span>
                   <span>Utworzono: {formatDate(order.createdAt)}</span>
-                  <span>Oplacono: {order.paidAt ? formatDate(order.paidAt) : '-'}</span>
+                  <span>Opłacono: {order.paidAt ? formatDate(order.paidAt) : '-'}</span>
                 </div>
               </div>
 
@@ -96,7 +97,7 @@ export function OrdersPage() {
 function getStatusLabel(status: PaymentStatus) {
   switch (status) {
     case 'PAID':
-      return 'Oplacone'
+      return 'Opłacone'
     case 'PENDING':
       return 'Oczekuje'
     case 'CANCELLED':
@@ -116,14 +117,4 @@ function getStatusClassName(status: PaymentStatus) {
   }
 
   return 'status locked'
-}
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('pl-PL', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(value))
 }

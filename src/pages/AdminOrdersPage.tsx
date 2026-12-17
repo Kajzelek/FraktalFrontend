@@ -1,3 +1,4 @@
+import { formatDate, formatPrice, formatWholePrice } from '../utils/format'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { cancelOrder, failOrder, getAdminOrders, markOrderAsPaid } from '../api/orderApi'
@@ -30,7 +31,7 @@ export function AdminOrdersPage() {
     try {
       setOrders(await getAdminOrders(token))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac zamowien.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać zamówień.')
     } finally {
       setLoading(false)
     }
@@ -53,7 +54,7 @@ export function AdminOrdersPage() {
       setOrders((current) => current.map((item) => (item.id === updated.id ? updated : item)))
       setSuccess(getSuccessMessage(action))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zmienic statusu zamowienia.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zmienić statusu zamówienia.')
     } finally {
       setLoading(false)
     }
@@ -76,10 +77,10 @@ export function AdminOrdersPage() {
       <div className="admin-heading-row">
         <div className="section-heading">
           <p className="eyebrow">Admin</p>
-          <h2>Zamowienia</h2>
+          <h2>Zamówienia</h2>
         </div>
         <button type="button" className="secondary-button" onClick={() => navigate('/admin/courses')}>
-          Wroc do kursow
+          Wróć do kursów
         </button>
       </div>
 
@@ -92,19 +93,19 @@ export function AdminOrdersPage() {
           <strong>{orders.length}</strong>
         </article>
         <article>
-          <span>Oczekujace</span>
+          <span>Oczekujące</span>
           <strong>{pendingOrders.length}</strong>
         </article>
         <article>
-          <span>Przychod</span>
-          <strong>{totalAmount.toFixed(0)} zl</strong>
+          <span>Przychód</span>
+          <strong>{formatWholePrice(totalAmount)}</strong>
         </article>
       </section>
 
       {loading && orders.length === 0 ? (
-        <p className="muted">Ladowanie zamowien...</p>
+        <p className="muted">Ładowanie zamówień...</p>
       ) : orders.length === 0 ? (
-        <p className="muted">Nie ma jeszcze zamowien.</p>
+        <p className="muted">Nie ma jeszcze zamówień.</p>
       ) : (
         <div className="orders-list">
           {orders.map((order) => (
@@ -113,14 +114,14 @@ export function AdminOrdersPage() {
                 <div className="lesson-title-line">
                   <h3>{order.courseTitle}</h3>
                   <span className={getStatusClassName(order.status)}>{getStatusLabel(order.status)}</span>
-                  {order.accessGranted && <span className="status done">Dostep aktywny</span>}
+                  {order.accessGranted && <span className="status done">Dostęp aktywny</span>}
                 </div>
                 <div className="course-meta">
-                  <span>{order.amount.toFixed(2)} zl</span>
+                  <span>{formatPrice(order.amount)}</span>
                   <span>Utworzono: {formatDate(order.createdAt)}</span>
-                  <span>Oplacono: {order.paidAt ? formatDate(order.paidAt) : '-'}</span>
+                  <span>Opłacono: {order.paidAt ? formatDate(order.paidAt) : '-'}</span>
                 </div>
-                <p>ID uzytkownika: {order.userId}</p>
+                <p>ID użytkownika: {order.userId}</p>
               </div>
 
               <div className="admin-row-actions">
@@ -137,7 +138,7 @@ export function AdminOrdersPage() {
                   disabled={loading || order.status !== 'PENDING'}
                   onClick={() => void handleOrderAction(order, 'PAID')}
                 >
-                  Oplacone
+                  Opłacone
                 </button>
                 <button
                   type="button"
@@ -167,7 +168,7 @@ export function AdminOrdersPage() {
 function getStatusLabel(status: PaymentStatus) {
   switch (status) {
     case 'PAID':
-      return 'Oplacone'
+      return 'Opłacone'
     case 'PENDING':
       return 'Oczekuje'
     case 'CANCELLED':
@@ -191,34 +192,24 @@ function getStatusClassName(status: PaymentStatus) {
 
 function getConfirmMessage(order: Order, action: OrderAction) {
   if (action === 'PAID') {
-    return `Czy oznaczyc zamowienie "${order.courseTitle}" jako oplacone?`
+    return `Czy oznaczyć zamówienie "${order.courseTitle}" jako opłacone?`
   }
 
   if (action === 'CANCELLED') {
-    return `Czy anulowac zamowienie "${order.courseTitle}"?`
+    return `Czy anulować zamówienie "${order.courseTitle}"?`
   }
 
-  return `Czy oznaczyc zamowienie "${order.courseTitle}" jako nieudane?`
+  return `Czy oznaczyć zamówienie "${order.courseTitle}" jako nieudane?`
 }
 
 function getSuccessMessage(action: OrderAction) {
   if (action === 'PAID') {
-    return 'Zamowienie zostalo oznaczone jako oplacone.'
+    return 'Zamówienie zostało oznaczone jako opłacone.'
   }
 
   if (action === 'CANCELLED') {
-    return 'Zamowienie zostalo anulowane.'
+    return 'Zamówienie zostało anulowane.'
   }
 
-  return 'Zamowienie zostalo oznaczone jako nieudane.'
-}
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('pl-PL', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(value))
+  return 'Zamówienie zostało oznaczone jako nieudane.'
 }

@@ -6,7 +6,7 @@ export function ProtectedRoute() {
   const location = useLocation()
 
   if (loading) {
-    return <p className="muted">Ladowanie sesji...</p>
+    return <p className="muted">Ładowanie sesji...</p>
   }
 
   if (!isAuthenticated) {

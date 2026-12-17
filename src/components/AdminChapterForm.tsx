@@ -21,7 +21,7 @@ export function AdminChapterForm({
   return (
     <form className="chapter-form" onSubmit={onSubmit}>
       <label>
-        Tytul rozdzialu
+        Tytuł rozdziału
         <input
           value={value.title}
           onChange={(event) => onChange({ ...value, title: event.target.value })}

@@ -1,3 +1,4 @@
+import { formatPrice } from '../utils/format'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { getMyOrder } from '../api/orderApi'
@@ -20,7 +21,7 @@ export function PaymentReturnPage() {
 
   useEffect(() => {
     if (!orderId) {
-      setError('Brak identyfikatora zamowienia.')
+      setError('Brak identyfikatora zamówienia.')
       return
     }
 
@@ -47,7 +48,7 @@ export function PaymentReturnPage() {
         }
       } catch (err) {
         if (!active) return
-        setError(err instanceof Error ? err.message : 'Nie udalo sie sprawdzic platnosci.')
+        setError(err instanceof Error ? err.message : 'Nie udało się sprawdzić płatności.')
         return
       }
 
@@ -70,9 +71,9 @@ export function PaymentReturnPage() {
   return (
     <section className="payment-panel">
       <div>
-        <p className="eyebrow">Platnosc</p>
+        <p className="eyebrow">Płatność</p>
         <h2>{heading(order, cancelled, timedOut)}</h2>
-        {order && <p className="muted">{order.courseTitle} · {order.amount.toFixed(2)} zl</p>}
+        {order && <p className="muted">{order.courseTitle} · {formatPrice(order.amount)}</p>}
       </div>
 
       {error && <div className="alert">{error}</div>}
@@ -80,30 +81,30 @@ export function PaymentReturnPage() {
       <p className="muted">{description(order, cancelled, timedOut)}</p>
 
       <div className="payment-actions">
-        <Link to="/courses">Wroc do kursow</Link>
-        <Link to="/orders">Moje zamowienia</Link>
+        <Link to="/courses">Wróć do kursów</Link>
+        <Link to="/orders">Moje zamówienia</Link>
       </div>
     </section>
   )
 }
 
 function heading(order: Order | null, cancelled: boolean, timedOut: boolean) {
-  if (order?.status === 'FAILED') return 'Platnosc nie powiodla sie'
-  if (order?.status === 'CANCELLED') return 'Platnosc wygasla'
-  if (cancelled) return 'Platnosc przerwana'
-  if (timedOut) return 'Platnosc jeszcze w toku'
-  return 'Sprawdzamy platnosc...'
+  if (order?.status === 'FAILED') return 'Płatność nie powiodła się'
+  if (order?.status === 'CANCELLED') return 'Płatność wygasła'
+  if (cancelled) return 'Płatność przerwana'
+  if (timedOut) return 'Płatność jeszcze w toku'
+  return 'Sprawdzamy płatność...'
 }
 
 function description(order: Order | null, cancelled: boolean, timedOut: boolean) {
   if (order?.status === 'FAILED' || order?.status === 'CANCELLED') {
-    return 'Nie pobralismy pieniedzy. Mozesz sprobowac kupic kurs jeszcze raz.'
+    return 'Nie pobraliśmy pieniędzy. Możesz spróbować kupić kurs jeszcze raz.'
   }
   if (cancelled) {
-    return 'Platnosc nie zostala dokonczona. Kliknij "Kup" przy kursie, zeby wrocic do tej samej platnosci.'
+    return 'Płatność nie została dokończona. Kliknij „Kup kurs”, żeby wrócić do tej samej płatności.'
   }
   if (timedOut) {
-    return 'Potwierdzenie z banku jeszcze nie dotarlo. Dostep pojawi sie automatycznie, gdy platnosc zostanie zaksiegowana. Sprawdz "Moje zamowienia" za kilka minut.'
+    return 'Potwierdzenie z banku jeszcze nie dotarło. Dostęp pojawi się automatycznie, gdy płatność zostanie zaksięgowana. Sprawdź "Moje zamówienia" za kilka minut.'
   }
-  return 'Czekamy na potwierdzenie od operatora platnosci. Przy BLIK moze to potrwac kilka sekund.'
+  return 'Czekamy na potwierdzenie od operatora płatności. Przy BLIK może to potrwać kilka sekund.'
 }

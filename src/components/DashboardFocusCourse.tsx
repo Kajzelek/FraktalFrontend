@@ -11,12 +11,18 @@ export function DashboardFocusCourse({ course, description, loading, onContinue 
   return (
     <section className="dashboard-focus">
       <div>
-        <p className="eyebrow">Kontynuuj</p>
+        <p className="eyebrow">Kontynuuj naukę</p>
         <h3>{course.title}</h3>
-        <p className="muted">{description}</p>
+        <p>{description}</p>
+        <div className="focus-progress">
+          <div className="progress-track">
+            <div style={{ width: `${Math.min(course.progressPercent, 100)}%` }} />
+          </div>
+          <span>{Math.round(course.progressPercent)}% ukończone</span>
+        </div>
       </div>
-      <button type="button" disabled={loading} onClick={() => onContinue(course)}>
-        Kontynuuj nauke
+      <button type="button" className="accent-button" disabled={loading} onClick={() => onContinue(course)}>
+        Przejdź do lekcji →
       </button>
     </section>
   )

@@ -49,7 +49,7 @@ export function DashboardPage() {
       setCourses(catalog)
       setContinueByCourseId(Object.fromEntries(continueEntries))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac dashboardu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać dashboardu.')
     } finally {
       setLoading(false)
     }
@@ -70,7 +70,7 @@ export function DashboardPage() {
     <section className="dashboard-page">
       <div className="section-heading">
         <p className="eyebrow">Panel ucznia</p>
-        <h2>Czesc{user?.firstName ? `, ${user.firstName}` : ''}</h2>
+        <h2>Cześć{user?.firstName ? `, ${user.firstName}` : ''}</h2>
       </div>
 
       {error && <div className="alert">{error}</div>}
@@ -98,9 +98,9 @@ export function DashboardPage() {
         </div>
 
         {loading && courses.length === 0 ? (
-          <p className="muted">Ladowanie kursow...</p>
+          <p className="muted">Ładowanie kursów...</p>
         ) : enrolledCourses.length === 0 ? (
-          <p className="muted">Nie masz jeszcze wykupionych kursow.</p>
+          <p className="muted">Nie masz jeszcze wykupionych kursów.</p>
         ) : (
           <div className="dashboard-course-list">
             {enrolledCourses.map((course) => (
@@ -122,8 +122,8 @@ export function DashboardPage() {
       {availableCourses.length > 0 && (
         <section className="content-grid">
           <div className="section-heading">
-            <p className="eyebrow">Dostepne</p>
-            <h2>Pozostale kursy</h2>
+            <p className="eyebrow">Dostępne</p>
+            <h2>Pozostałe kursy</h2>
           </div>
           <div className="dashboard-course-list">
             {availableCourses.slice(0, 3).map((course) => (
@@ -146,7 +146,7 @@ function canUseCourseAction(course: Course, nextLesson: ContinueLesson | undefin
 
 function getContinueDescription(course: Course, nextLesson: ContinueLesson | undefined) {
   if (!nextLesson) {
-    return 'Sprawdzanie nastepnej lekcji...'
+    return 'Sprawdzanie następnej lekcji...'
   }
 
   if (course.lessonsCount === 0 || !nextLesson.lessonId) {
@@ -154,19 +154,19 @@ function getContinueDescription(course: Course, nextLesson: ContinueLesson | und
   }
 
   if (nextLesson.courseCompleted) {
-    return 'Kurs ukonczony.'
+    return 'Kurs ukończony.'
   }
 
   if (nextLesson.locked) {
-    return `Nastepna lekcja jest zablokowana: ${nextLesson.lessonTitle ?? 'lekcja'}`
+    return `Następna lekcja jest zablokowana: ${nextLesson.lessonTitle ?? 'lekcja'}`
   }
 
-  return `Nastepna lekcja: ${nextLesson.lessonTitle ?? 'lekcja'}`
+  return `Następna lekcja: ${nextLesson.lessonTitle ?? 'lekcja'}`
 }
 
 function getContinueButtonLabel(nextLesson: ContinueLesson | undefined) {
   if (nextLesson?.courseCompleted) {
-    return 'Powtorz'
+    return 'Powtórz'
   }
 
   if (nextLesson?.locked) {
