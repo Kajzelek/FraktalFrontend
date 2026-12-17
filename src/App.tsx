@@ -18,6 +18,7 @@ import { LessonPage } from './pages/LessonPage'
 import { LoginPage } from './pages/LoginPage'
 import { MockPaymentPage } from './pages/MockPaymentPage'
 import { OrdersPage } from './pages/OrdersPage'
+import { PaymentReturnPage } from './pages/PaymentReturnPage'
 import { RegisterPage } from './pages/RegisterPage'
 import './App.css'
 
@@ -35,6 +36,7 @@ function App() {
           <Route path="/lessons/:lessonId" element={<LessonPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/payment/mock" element={<MockPaymentPage />} />
+          <Route path="/payment/return" element={<PaymentReturnPage />} />
 
           <Route element={<AdminRoute />}>
             <Route path="/admin/courses" element={<AdminCoursesPage />} />
