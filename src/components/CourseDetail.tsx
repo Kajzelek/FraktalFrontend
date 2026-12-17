@@ -1,4 +1,4 @@
-import { formatCoursePrice } from '../utils/format'
+import { formatCoursePrice, formatDuration, pluralize } from '../utils/format'
 import { CourseCover } from './CourseCover'
 import type { CourseContent } from '../types/course'
 
@@ -6,13 +6,23 @@ type CourseDetailProps = {
   course: CourseContent
   loading: boolean
   buying: boolean
+  guest?: boolean
   completedLessonIds: Set<string>
   onBack: () => void
   onBuy: () => void
   onOpenLesson: (lessonId: string) => void
 }
 
-export function CourseDetail({ course, loading, buying, completedLessonIds, onBack, onBuy, onOpenLesson }: CourseDetailProps) {
+export function CourseDetail({
+  course,
+  loading,
+  buying,
+  guest = false,
+  completedLessonIds,
+  onBack,
+  onBuy,
+  onOpenLesson,
+}: CourseDetailProps) {
   const chapterCount = course.chapters.length
   const lessons = course.chapters.flatMap((chapter) => chapter.lessons)
   const lessonCount = lessons.length
@@ -33,7 +43,7 @@ export function CourseDetail({ course, loading, buying, completedLessonIds, onBa
           <div className="detail-stats">
             <span>{chapterCount} {pluralize(chapterCount, 'rozdział', 'rozdziały', 'rozdziałów')}</span>
             <span>{lessonCount} {pluralize(lessonCount, 'lekcja', 'lekcje', 'lekcji')}</span>
-            {totalMinutes > 0 && <span>{formatDuration(totalMinutes)}</span>}
+            {totalMinutes > 0 && <span>{formatDuration(totalMinutes)} materiału</span>}
           </div>
 
           {course.hasAccess ? (
@@ -43,7 +53,9 @@ export function CourseDetail({ course, loading, buying, completedLessonIds, onBa
               <div>
                 <span className="buy-box-label">Cena kursu</span>
                 <strong className="buy-box-price">{formatCoursePrice(course.price)}</strong>
-                <span className="buy-box-note">Jednorazowa płatność, dostęp na zawsze</span>
+                <span className="buy-box-note">
+                  {guest ? 'Jednorazowa płatność, dostęp na zawsze. Do zakupu potrzebne jest konto.' : 'Jednorazowa płatność, dostęp na zawsze'}
+                </span>
               </div>
               {course.price > 0 && (
                 <button type="button" className="accent-button" disabled={buying} onClick={onBuy}>
@@ -91,7 +103,7 @@ export function CourseDetail({ course, loading, buying, completedLessonIds, onBa
                         disabled={lesson.locked || loading}
                         onClick={() => onOpenLesson(lesson.id)}
                       >
-                        {lesson.locked ? 'Zablokowana' : 'Otwórz lekcję'}
+                        {lesson.locked ? 'Zablokowana' : guest ? 'Obejrzyj za darmo' : 'Otwórz lekcję'}
                       </button>
                     </div>
                   </article>
@@ -105,28 +117,3 @@ export function CourseDetail({ course, loading, buying, completedLessonIds, onBa
   )
 }
 
-function pluralize(count: number, one: string, few: string, many: string) {
-  if (count === 1) {
-    return one
-  }
-
-  const lastDigit = count % 10
-  const lastTwoDigits = count % 100
-
-  if (lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)) {
-    return few
-  }
-
-  return many
-}
-
-function formatDuration(minutes: number) {
-  const hours = Math.floor(minutes / 60)
-  const rest = minutes % 60
-
-  if (hours === 0) {
-    return `${rest} min materiału`
-  }
-
-  return rest === 0 ? `${hours} h materiału` : `${hours} h ${rest} min materiału`
-}

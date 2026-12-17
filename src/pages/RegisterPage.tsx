@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { RegisterPanel } from "../components/RegisterPanel";
 import type { RegisterForm } from "../types/auth";
@@ -8,6 +8,8 @@ import type { RegisterForm } from "../types/auth";
 export function RegisterPage() {
     const { isAuthenticated, loading, register } = useAuth()
     const navigate = useNavigate()
+    const location = useLocation()
+    const redirectTo = (location.state as { from?: { pathname: string } } | null)?.from?.pathname ?? '/courses'
     const [validationError, setValidationError] = useState('')
     const [form, setForm] = useState<RegisterForm>({
         username: '',
@@ -17,7 +19,7 @@ export function RegisterPage() {
     })
 
     if (isAuthenticated) {
-        return <Navigate to="/courses" replace />
+        return <Navigate to={redirectTo} replace />
     }
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -45,7 +47,7 @@ export function RegisterPage() {
 
         try {
             await register(form)
-            navigate('/courses', { replace: true })
+            navigate(redirectTo, { replace: true })
         } catch {
 
         }

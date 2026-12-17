@@ -22,13 +22,13 @@ export function LoginPage() {
   })
 
   if (isAuthenticated) {
-    return <Navigate to="/courses" replace />
+    return <Navigate to={state?.from?.pathname ?? '/dashboard'} replace />
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     await login(form)
-    navigate(state?.from?.pathname ?? '/courses', { replace: true })
+    navigate(state?.from?.pathname ?? '/dashboard', { replace: true })
   }
 
   return <LoginPanel form={form} loading={loading} onFormChange={setForm} onSubmit={(event) => void handleSubmit(event)} />
