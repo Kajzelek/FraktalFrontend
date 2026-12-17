@@ -1,6 +1,7 @@
 import { MathText } from './MathText'
 import type { FormEvent } from 'react'
 import type { LessonFormRequest } from '../types/lesson'
+import { extractCloudflareVideoId } from '../utils/cloudflare'
 
 type AdminLessonFormProps = {
   value: LessonFormRequest
@@ -19,6 +20,10 @@ export function AdminLessonForm({
   onSubmit,
   onCancel,
 }: AdminLessonFormProps) {
+  const cloudflare = value.videoProvider === 'CLOUDFLARE_STREAM'
+  const pastedVideo = value.videoAssetId.trim()
+  const recognizedId = pastedVideo ? extractCloudflareVideoId(pastedVideo) : null
+
   return (
     <form className="admin-form lesson-form" onSubmit={onSubmit}>
       <label>
@@ -87,17 +92,73 @@ export function AdminLessonForm({
         </label>
       </div>
 
-      <label>
-        Wideo URL
-        <input
-          value={value.videoUrl}
-          onChange={(event) => onChange({ ...value, videoUrl: event.target.value })}
-          placeholder="https://..."
-        />
-      </label>
+      <fieldset className="video-source">
+        <legend>Wideo lekcji</legend>
+
+        <div className="segmented" role="radiogroup" aria-label="Źródło wideo">
+          <label className={cloudflare ? 'segment active' : 'segment'}>
+            <input
+              type="radio"
+              name="videoProvider"
+              checked={cloudflare}
+              onChange={() => onChange({ ...value, videoProvider: 'CLOUDFLARE_STREAM' })}
+            />
+            Cloudflare Stream
+            <small>zabezpieczone, do płatnych lekcji</small>
+          </label>
+          <label className={cloudflare ? 'segment' : 'segment active'}>
+            <input
+              type="radio"
+              name="videoProvider"
+              checked={!cloudflare}
+              onChange={() => onChange({ ...value, videoProvider: 'EXTERNAL_URL' })}
+            />
+            Link do pliku wideo
+            <small>publiczny adres, np. do testów</small>
+          </label>
+        </div>
+
+        {cloudflare ? (
+          <label>
+            ID wideo z Cloudflare
+            <input
+              value={value.videoAssetId}
+              onChange={(event) => onChange({ ...value, videoAssetId: event.target.value })}
+              placeholder="np. ea95132c15732412d22c1476fa83f27a albo link z Cloudflare"
+              spellCheck={false}
+            />
+            {!pastedVideo ? (
+              <span className="field-hint">
+                W panelu Cloudflare: Stream → kliknij film → skopiuj <strong>Video ID</strong>. Możesz też wkleić cały
+                link do filmu. Po zapisaniu film będzie się odtwarzał tylko przez krótko ważne, podpisane linki.
+              </span>
+            ) : recognizedId ? (
+              <span className="field-hint ok-hint">
+                ✓ Rozpoznane ID: <code>{recognizedId}</code>
+              </span>
+            ) : (
+              <span className="field-hint warn-hint">
+                To nie wygląda na ID z Cloudflare (32 znaki: cyfry i litery a–f).
+              </span>
+            )}
+          </label>
+        ) : (
+          <label>
+            Link do pliku wideo
+            <input
+              value={value.videoUrl}
+              onChange={(event) => onChange({ ...value, videoUrl: event.target.value })}
+              placeholder="https://..."
+            />
+            <span className="field-hint">
+              Taki link może otworzyć każdy, kto go zna. Do płatnych lekcji używaj Cloudflare Stream.
+            </span>
+          </label>
+        )}
+      </fieldset>
 
       <label>
-        PDF URL
+        Link do notatek PDF
         <input
           value={value.pdfUrl}
           onChange={(event) => onChange({ ...value, pdfUrl: event.target.value })}

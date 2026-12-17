@@ -112,23 +112,46 @@ export function LessonPlayerView({
 }
 
 function renderVideo(lesson: LessonPlayer) {
-  if (lesson.primaryVideo?.status === 'READY' && lesson.primaryVideo.url) {
-    if (lesson.primaryVideo.provider === 'EXTERNAL_URL') {
+  const video = lesson.primaryVideo
+
+  if (video?.provider === 'CLOUDFLARE_STREAM') {
+    if (video.status === 'PROCESSING') {
+      return <div className="video-placeholder">Wideo jeszcze się przetwarza. Zajrzyj tu za kilka minut.</div>
+    }
+    if (video.status === 'FAILED' || !video.url) {
       return (
-        <video controls poster={lesson.primaryVideo.thumbnailUrl ?? undefined}>
-          <source src={lesson.primaryVideo.url} />
-        </video>
+        <div className="video-placeholder error-state">
+          Wideo jest chwilowo niedostępne. Odśwież stronę za chwilę.
+        </div>
       )
     }
 
-    return <div className="video-placeholder">Cloudflare Stream będzie podpięte w kolejnym kroku.</div>
+    // Adres zawiera krótko ważny, podpisany token: odtwarzacz Cloudflare działa tylko z nim.
+    return (
+      <iframe
+        className="stream-player"
+        src={video.url}
+        title={lesson.title}
+        allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    )
   }
 
-  if (lesson.primaryVideo?.status === 'PROCESSING') {
+  if (video?.status === 'READY' && video.url) {
+    return (
+      <video controls poster={video.thumbnailUrl ?? undefined}>
+        <source src={video.url} />
+      </video>
+    )
+  }
+
+  if (video?.status === 'PROCESSING') {
     return <div className="video-placeholder">Wideo jeszcze się przetwarza.</div>
   }
 
-  if (lesson.primaryVideo?.status === 'FAILED') {
+  if (video?.status === 'FAILED') {
     return <div className="video-placeholder error-state">Nie udało się przetworzyć wideo.</div>
   }
 

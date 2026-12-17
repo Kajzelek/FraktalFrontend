@@ -6,6 +6,7 @@ import { useAuth } from '../auth/AuthContext'
 import { LessonPlayerView } from '../components/LessonPlayerView'
 import type { CourseContent } from '../types/course'
 import type { LessonPlayer } from '../types/lesson'
+import { ApiError } from '../api/client'
 
 export function LessonPage() {
   const { lessonId } = useParams()
@@ -34,7 +35,11 @@ export function LessonPage() {
       setCompleted(player.completed)
       void loadCourse(player.courseId)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udało się pobrać lekcji.')
+      if (err instanceof ApiError && err.status === 403) {
+        setError('Ta lekcja jest dostępna po zakupie kursu. Darmowe lekcje podglądowe znajdziesz na stronie kursu.')
+      } else {
+        setError(err instanceof Error ? err.message : 'Nie udało się pobrać lekcji.')
+      }
     } finally {
       setLoading(false)
     }
