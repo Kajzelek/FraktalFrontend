@@ -1,7 +1,12 @@
+import type { CourseContent } from '../types/course'
 import type { LessonPlayer } from '../types/lesson'
+import { CourseOutline } from './CourseOutline'
+import { MathText } from './MathText'
 
 type LessonPlayerViewProps = {
   lesson: LessonPlayer
+  course: CourseContent | null
+  completedLessonIds: Set<string>
   loading: boolean
   completed: boolean
   canTrackProgress: boolean
@@ -12,6 +17,8 @@ type LessonPlayerViewProps = {
 
 export function LessonPlayerView({
   lesson,
+  course,
+  completedLessonIds,
   loading,
   completed,
   canTrackProgress,
@@ -19,77 +26,87 @@ export function LessonPlayerView({
   onComplete,
   onOpenLesson,
 }: LessonPlayerViewProps) {
+  const chapter = course?.chapters.find((item) => item.id === lesson.chapterId)
+  const extraMaterials = lesson.materials.filter((material) => material.type !== 'VIDEO' && material.type !== 'PDF')
+  const pdfUrl = lesson.primaryPdf?.url ?? lesson.pdfUrl
+
   return (
     <section className="lesson-player">
-      <div className="player-toolbar">
-        <button type="button" className="back-link" onClick={onBack}>
-          ← Wróć do kursu
-        </button>
-        {canTrackProgress && (
-          <button type="button" className={completed ? 'completed-button' : 'accent-button'} onClick={onComplete} disabled={loading || completed}>
-            {completed ? '✓ Lekcja ukończona' : 'Oznacz jako ukończoną'}
-          </button>
+      <button type="button" className="back-link" onClick={onBack}>
+        ← {course?.title ?? 'Wróć do kursu'}
+      </button>
+
+      <div className="player-layout">
+        <div className="player-main">
+          <div className="video-panel">{renderVideo(lesson)}</div>
+
+          <article className="lesson-info">
+            <div className="lesson-info-header">
+              <div>
+                <p className="eyebrow">
+                  {chapter ? `Rozdział ${chapter.position + 1} · ${chapter.title}` : 'Lekcja'}
+                </p>
+                <h1 className="lesson-title">{lesson.title}</h1>
+                <div className="detail-stats">
+                  {lesson.free && <span>Darmowa lekcja</span>}
+                  {lesson.durationMinutes ? <span>{lesson.durationMinutes} min</span> : null}
+                </div>
+              </div>
+
+              {canTrackProgress && (
+                <button
+                  type="button"
+                  className={completed ? 'completed-button' : 'accent-button'}
+                  onClick={onComplete}
+                  disabled={loading || completed}
+                >
+                  {completed ? '✓ Lekcja ukończona' : 'Oznacz jako ukończoną'}
+                </button>
+              )}
+            </div>
+
+            <MathText text={lesson.description} as="div" className="lesson-description" />
+
+            {(pdfUrl || extraMaterials.length > 0) && (
+              <div className="lesson-materials">
+                <h3>Materiały do lekcji</h3>
+                {pdfUrl && (
+                  <a className="material-link" href={pdfUrl} target="_blank" rel="noreferrer">
+                    {lesson.primaryPdf?.title ?? 'Notatki PDF'}
+                  </a>
+                )}
+                {extraMaterials.map((material) => (
+                  <a className="material-link" href={material.url ?? '#'} key={material.id} target="_blank" rel="noreferrer">
+                    {material.title}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div className="player-navigation">
+              <button
+                type="button"
+                className="secondary-button"
+                disabled={!lesson.previousLessonId || loading}
+                onClick={() => onOpenLesson(lesson.previousLessonId)}
+              >
+                ← Poprzednia lekcja
+              </button>
+              <button
+                type="button"
+                disabled={!lesson.nextLessonId || loading}
+                onClick={() => onOpenLesson(lesson.nextLessonId)}
+              >
+                Następna lekcja →
+              </button>
+            </div>
+          </article>
+        </div>
+
+        {course && (
+          <CourseOutline course={course} currentLessonId={lesson.lessonId} completedLessonIds={completedLessonIds} />
         )}
       </div>
-
-      <section className="player-layout">
-        <div className="video-panel">
-          {renderVideo(lesson)}
-        </div>
-
-        <aside className="lesson-side-panel">
-          <p className="eyebrow">Lekcja</p>
-          <h2>{lesson.title}</h2>
-          <p>{lesson.description}</p>
-
-          <div className="detail-stats">
-            <span>{lesson.free ? 'Darmowa' : 'Płatna'}</span>
-            <span>{lesson.durationMinutes ?? '-'} min</span>
-          </div>
-
-          <div className="player-navigation">
-            <button
-              type="button"
-              className="secondary-button"
-              disabled={!lesson.previousLessonId || loading}
-              onClick={() => onOpenLesson(lesson.previousLessonId)}
-            >
-              Poprzednia
-            </button>
-            <button
-              type="button"
-              className="secondary-button"
-              disabled={!lesson.nextLessonId || loading}
-              onClick={() => onOpenLesson(lesson.nextLessonId)}
-            >
-              Następna
-            </button>
-          </div>
-        </aside>
-      </section>
-
-      <section className="materials-panel">
-        <div>
-          <p className="eyebrow">Materiały</p>
-          <h3>PDF i dodatki</h3>
-        </div>
-
-        {lesson.primaryPdf?.url || lesson.pdfUrl ? (
-          <a className="material-link" href={lesson.primaryPdf?.url ?? lesson.pdfUrl ?? '#'} target="_blank" rel="noreferrer">
-            Otwórz PDF: {lesson.primaryPdf?.title ?? 'Materiał lekcji'}
-          </a>
-        ) : (
-          <p className="muted">Ta lekcja nie ma jeszcze PDF.</p>
-        )}
-
-        {lesson.materials
-          .filter((material) => material.type !== 'VIDEO' && material.type !== 'PDF')
-          .map((material) => (
-            <a className="material-link" href={material.url ?? '#'} key={material.id} target="_blank" rel="noreferrer">
-              {material.title}
-            </a>
-          ))}
-      </section>
     </section>
   )
 }

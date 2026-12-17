@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { getCourseContent } from '../api/courseApi'
 import { completeLesson, getLessonPlayer } from '../api/lessonApi'
 import { useAuth } from '../auth/AuthContext'
 import { LessonPlayerView } from '../components/LessonPlayerView'
+import type { CourseContent } from '../types/course'
 import type { LessonPlayer } from '../types/lesson'
 
 export function LessonPage() {
@@ -11,6 +13,8 @@ export function LessonPage() {
   const navigate = useNavigate()
   const [lesson, setLesson] = useState<LessonPlayer | null>(null)
   const [completed, setCompleted] = useState(false)
+  const [course, setCourse] = useState<CourseContent | null>(null)
+  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(() => new Set())
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -28,10 +32,28 @@ export function LessonPage() {
       const player = await getLessonPlayer(id, token)
       setLesson(player)
       setCompleted(player.completed)
+      void loadCourse(player.courseId)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Nie udało się pobrać lekcji.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function loadCourse(courseId: string) {
+    if (course?.id === courseId) {
+      return
+    }
+
+    try {
+      const content = await getCourseContent(courseId, token)
+      setCourse(content)
+      setCompletedLessonIds(
+        new Set(content.chapters.flatMap((chapter) => chapter.lessons.filter((item) => item.completed).map((item) => item.id))),
+      )
+    } catch {
+      // Spis lekcji jest dodatkiem: bez niego lekcja nadal działa.
+      setCourse(null)
     }
   }
 
@@ -46,6 +68,9 @@ export function LessonPage() {
     try {
       const progress = await completeLesson(lesson.lessonId, token)
       setCompleted(progress.completed)
+      if (progress.completed) {
+        setCompletedLessonIds((ids) => new Set(ids).add(lesson.lessonId))
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Nie udało się zapisać postępu.')
     } finally {
@@ -68,6 +93,8 @@ export function LessonPage() {
   return (
     <LessonPlayerView
       lesson={lesson}
+      course={course}
+      completedLessonIds={completedLessonIds}
       loading={loading}
       completed={completed}
       canTrackProgress={user?.role === 'ROLE_STUDENT'}
