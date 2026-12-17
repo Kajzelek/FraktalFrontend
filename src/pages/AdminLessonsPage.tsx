@@ -58,7 +58,7 @@ export function AdminLessonsPage() {
       setForm({ ...emptyLesson, position: lessonList.length })
       setEditingLessonId(null)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac lekcji.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać lekcji.')
     } finally {
       setLoading(false)
     }
@@ -68,7 +68,7 @@ export function AdminLessonsPage() {
     event.preventDefault()
 
     if (!chapterId) {
-      setError('Brak identyfikatora rozdzialu.')
+      setError('Brak identyfikatora rozdziału.')
       return
     }
 
@@ -88,9 +88,9 @@ export function AdminLessonsPage() {
 
       setLessons(sortLessons(nextLessons))
       resetForm(nextLessons.length)
-      setSuccess(editing ? 'Lekcja zostala zapisana.' : 'Lekcja zostala dodana.')
+      setSuccess(editing ? 'Lekcja została zapisana.' : 'Lekcja została dodana.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zapisac lekcji.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zapisać lekcji.')
     } finally {
       setLoading(false)
     }
@@ -98,7 +98,7 @@ export function AdminLessonsPage() {
 
   async function handleDelete(lesson: AdminLesson) {
     const confirmed = window.confirm(
-      `Czy na pewno chcesz usunac lekcje "${lesson.title}"? Tej operacji nie da sie cofnac.`,
+      `Czy na pewno chcesz usunąć lekcję "${lesson.title}"? Tej operacji nie da się cofnąć.`,
     )
 
     if (!confirmed) {
@@ -117,9 +117,9 @@ export function AdminLessonsPage() {
       if (editingLessonId === lesson.id) {
         resetForm(nextLessons.length)
       }
-      setSuccess('Lekcja zostala usunieta.')
+      setSuccess('Lekcja została usunięta.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie usunac lekcji.')
+      setError(err instanceof Error ? err.message : 'Nie udało się usunąć lekcji.')
     } finally {
       setLoading(false)
     }
@@ -145,7 +145,7 @@ export function AdminLessonsPage() {
   }
 
   if (!courseId || !chapterId) {
-    return <div className="alert">Brak identyfikatora kursu lub rozdzialu.</div>
+    return <div className="alert">Brak identyfikatora kursu lub rozdziału.</div>
   }
 
   return (
@@ -153,7 +153,7 @@ export function AdminLessonsPage() {
       <AdminBreadcrumbs
         items={[
           { label: 'Kursy', to: '/admin/courses' },
-          { label: course?.title ?? 'Rozdzialy', to: `/admin/courses/${courseId}/chapters` },
+          { label: course?.title ?? 'Rozdziały', to: `/admin/courses/${courseId}/chapters` },
           { label: chapter?.title ?? 'Lekcje' },
         ]}
       />
@@ -163,7 +163,7 @@ export function AdminLessonsPage() {
           <p className="eyebrow">Admin</p>
           <h2>Lekcje</h2>
           <p className="muted">
-            {[course?.title, chapter?.title].filter(Boolean).join(' / ') || 'Wybrany rozdzial'}
+            {[course?.title, chapter?.title].filter(Boolean).join(' / ') || 'Wybrany rozdział'}
           </p>
         </div>
         <button
@@ -171,7 +171,7 @@ export function AdminLessonsPage() {
           className="secondary-button"
           onClick={() => navigate(`/admin/courses/${courseId}/chapters`)}
         >
-          Wroc do rozdzialow
+          Wróć do rozdziałów
         </button>
       </div>
 
@@ -181,16 +181,16 @@ export function AdminLessonsPage() {
       <AdminLessonForm
         value={form}
         loading={loading}
-        submitLabel={editingLessonId ? 'Zapisz lekcje' : 'Dodaj lekcje'}
+        submitLabel={editingLessonId ? 'Zapisz lekcję' : 'Dodaj lekcję'}
         onChange={setForm}
         onSubmit={(event) => void handleSubmit(event)}
         onCancel={editingLessonId ? resetForm : undefined}
       />
 
       {loading && lessons.length === 0 ? (
-        <p className="muted">Ladowanie lekcji...</p>
+        <p className="muted">Ładowanie lekcji...</p>
       ) : lessons.length === 0 ? (
-        <p className="muted">Ten rozdzial nie ma jeszcze lekcji.</p>
+        <p className="muted">Ten rozdział nie ma jeszcze lekcji.</p>
       ) : (
         <div className="admin-table">
           {sortLessons(lessons).map((lesson) => (
@@ -200,7 +200,7 @@ export function AdminLessonsPage() {
                   <h3>{lesson.title}</h3>
                   <span className="status free">Pozycja {lesson.position}</span>
                   <span className={lesson.free ? 'status done' : 'status locked'}>
-                    {lesson.free ? 'Darmowa' : 'Platna'}
+                    {lesson.free ? 'Darmowa' : 'Płatna'}
                   </span>
                 </div>
                 {lesson.description && <p>{lesson.description}</p>}
@@ -220,7 +220,7 @@ export function AdminLessonsPage() {
                     navigate(`/admin/courses/${courseId}/chapters/${chapterId}/lessons/${lesson.id}/materials`)
                   }
                 >
-                  Materialy
+                  Materiały
                 </button>
                 <button
                   type="button"
@@ -228,13 +228,13 @@ export function AdminLessonsPage() {
                   disabled={loading}
                   onClick={() => navigate(`/lessons/${lesson.id}`)}
                 >
-                  Podglad
+                  Podgląd
                 </button>
                 <button type="button" className="secondary-button" disabled={loading} onClick={() => startEdit(lesson)}>
                   Edytuj
                 </button>
                 <button type="button" disabled={loading} onClick={() => void handleDelete(lesson)}>
-                  Usun
+                  Usuń
                 </button>
               </div>
             </article>

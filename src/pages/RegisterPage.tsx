@@ -29,17 +29,17 @@ export function RegisterPage() {
             !form.password ||
             !form.confirmPassword
         ) {
-            setValidationError('Uzupelnij wszystkie pola.')
+            setValidationError('Uzupełnij wszystkie pola.')
             return
         }
 
         if (form.password.length < 6) {
-            setValidationError('Haslo musi miec co najmniej 6 znakow.')
+            setValidationError('Hasło musi mieć co najmniej 6 znaków.')
             return
         }
 
         if (form.password !== form.confirmPassword) {
-            setValidationError('Hasla nie sa identyczne.')
+            setValidationError('Hasła nie są identyczne.')
             return
         }
 

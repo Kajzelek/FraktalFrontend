@@ -5,7 +5,7 @@ export function AdminRoute() {
   const { user, loading } = useAuth()
 
   if (loading) {
-    return <p className="muted">Ladowanie uprawnien...</p>
+    return <p className="muted">Ładowanie uprawnień...</p>
   }
 
   if (user?.role !== 'ROLE_ADMIN') {

@@ -24,7 +24,7 @@ export function CoursesPage() {
     try {
       setCourses(await getCourseCatalog(token))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac kursow.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać kursów.')
     } finally {
       setLoading(false)
     }
@@ -38,7 +38,7 @@ export function CoursesPage() {
       const payment = await checkoutCourse(courseId, token)
       window.location.assign(payment.paymentUrl)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie rozpoczac platnosci.')
+      setError(err instanceof Error ? err.message : 'Nie udało się rozpocząć płatności.')
     } finally {
       setLoading(false)
     }

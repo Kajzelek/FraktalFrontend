@@ -13,13 +13,13 @@ export function CourseList({ courses, loading, onOpenCourse, onBuyCourse }: Cour
     <section className="content-grid">
       <div className="section-heading">
         <p className="eyebrow">Kursy</p>
-        <h2>Twoje kursy</h2>
+        <h2>Wszystkie kursy</h2>
       </div>
 
       {loading ? (
-        <p className="muted">Ladowanie kursow...</p>
+        <p className="muted">Ładowanie kursów...</p>
       ) : courses.length === 0 ? (
-        <p className="muted">Nie znaleziono kursow.</p>
+        <p className="muted">Nie znaleziono kursów.</p>
       ) : (
         <div className="course-grid">
           {courses.map((course) => (

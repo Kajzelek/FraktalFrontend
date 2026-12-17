@@ -1,3 +1,4 @@
+import { formatCoursePrice } from '../utils/format'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { deleteCourse, getAdminCourses, publishCourse, unpublishCourse } from '../api/courseApi'
@@ -24,7 +25,7 @@ export function AdminCoursesPage() {
     try {
       setCourses(await getAdminCourses(token))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac kursow admina.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać kursów admina.')
     } finally {
       setLoading(false)
     }
@@ -41,9 +42,9 @@ export function AdminCoursesPage() {
         : await publishCourse(course.id, token)
 
       setCourses((current) => current.map((item) => (item.id === updated.id ? updated : item)))
-      setSuccess(updated.published ? 'Kurs zostal opublikowany.' : 'Kurs zostal ukryty.')
+      setSuccess(updated.published ? 'Kurs został opublikowany.' : 'Kurs został ukryty.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zmienic publikacji kursu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zmienić publikacji kursu.')
     } finally {
       setLoading(false)
     }
@@ -51,7 +52,7 @@ export function AdminCoursesPage() {
 
   async function handleDelete(course: AdminCourse) {
     const confirmed = window.confirm(
-      `Czy na pewno chcesz usunac kurs "${course.title}"? Tej operacji nie da sie cofnac.`,
+      `Czy na pewno chcesz usunąć kurs "${course.title}"? Tej operacji nie da się cofnąć.`,
     )
 
     if (!confirmed) {
@@ -65,9 +66,9 @@ export function AdminCoursesPage() {
     try {
       await deleteCourse(course.id, token)
       setCourses((current) => current.filter((item) => item.id !== course.id))
-      setSuccess('Kurs zostal usuniety.')
+      setSuccess('Kurs został usunięty.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie usunac kursu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się usunąć kursu.')
     } finally {
       setLoading(false)
     }
@@ -89,9 +90,9 @@ export function AdminCoursesPage() {
       {success && <div className="success-alert">{success}</div>}
 
       {loading && courses.length === 0 ? (
-        <p className="muted">Ladowanie kursow...</p>
+        <p className="muted">Ładowanie kursów...</p>
       ) : courses.length === 0 ? (
-        <p className="muted">Nie ma jeszcze kursow.</p>
+        <p className="muted">Nie ma jeszcze kursów.</p>
       ) : (
         <div className="admin-table">
           {courses.map((course) => (
@@ -106,7 +107,7 @@ export function AdminCoursesPage() {
                 <p>{course.description}</p>
                 <div className="course-meta">
                   <span>{course.category}</span>
-                  <span>{course.price.toFixed(2)} zl</span>
+                  <span>{formatCoursePrice(course.price)}</span>
                 </div>
               </div>
 
@@ -117,7 +118,7 @@ export function AdminCoursesPage() {
                   disabled={loading}
                   onClick={() => navigate(`/courses/${course.id}`)}
                 >
-                  Podglad
+                  Podgląd
                 </button>
                 <button
                   type="button"
@@ -125,7 +126,7 @@ export function AdminCoursesPage() {
                   disabled={loading}
                   onClick={() => navigate(`/admin/courses/${course.id}/chapters`)}
                 >
-                  Rozdzialy
+                  Rozdziały
                 </button>
                 <button
                   type="button"
@@ -139,7 +140,7 @@ export function AdminCoursesPage() {
                   {course.published ? 'Ukryj' : 'Opublikuj'}
                 </button>
                 <button type="button" disabled={loading} onClick={() => void handleDelete(course)}>
-                  Usun
+                  Usuń
                 </button>
               </div>
             </article>

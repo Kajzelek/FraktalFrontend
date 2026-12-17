@@ -22,12 +22,12 @@ export function LessonPlayerView({
   return (
     <section className="lesson-player">
       <div className="player-toolbar">
-        <button type="button" className="secondary-button" onClick={onBack}>
-          Wroc do kursu
+        <button type="button" className="back-link" onClick={onBack}>
+          ← Wróć do kursu
         </button>
         {canTrackProgress && (
-          <button type="button" onClick={onComplete} disabled={loading || completed}>
-            {completed ? 'Ukonczona' : 'Oznacz jako ukonczona'}
+          <button type="button" className={completed ? 'completed-button' : 'accent-button'} onClick={onComplete} disabled={loading || completed}>
+            {completed ? '✓ Lekcja ukończona' : 'Oznacz jako ukończoną'}
           </button>
         )}
       </div>
@@ -43,7 +43,7 @@ export function LessonPlayerView({
           <p>{lesson.description}</p>
 
           <div className="detail-stats">
-            <span>{lesson.free ? 'Darmowa' : 'Platna'}</span>
+            <span>{lesson.free ? 'Darmowa' : 'Płatna'}</span>
             <span>{lesson.durationMinutes ?? '-'} min</span>
           </div>
 
@@ -62,7 +62,7 @@ export function LessonPlayerView({
               disabled={!lesson.nextLessonId || loading}
               onClick={() => onOpenLesson(lesson.nextLessonId)}
             >
-              Nastepna
+              Następna
             </button>
           </div>
         </aside>
@@ -70,13 +70,13 @@ export function LessonPlayerView({
 
       <section className="materials-panel">
         <div>
-          <p className="eyebrow">Materialy</p>
+          <p className="eyebrow">Materiały</p>
           <h3>PDF i dodatki</h3>
         </div>
 
         {lesson.primaryPdf?.url || lesson.pdfUrl ? (
           <a className="material-link" href={lesson.primaryPdf?.url ?? lesson.pdfUrl ?? '#'} target="_blank" rel="noreferrer">
-            Otworz PDF: {lesson.primaryPdf?.title ?? 'Material lekcji'}
+            Otwórz PDF: {lesson.primaryPdf?.title ?? 'Materiał lekcji'}
           </a>
         ) : (
           <p className="muted">Ta lekcja nie ma jeszcze PDF.</p>
@@ -104,15 +104,15 @@ function renderVideo(lesson: LessonPlayer) {
       )
     }
 
-    return <div className="video-placeholder">Cloudflare Stream bedzie podpiete w kolejnym kroku.</div>
+    return <div className="video-placeholder">Cloudflare Stream będzie podpięte w kolejnym kroku.</div>
   }
 
   if (lesson.primaryVideo?.status === 'PROCESSING') {
-    return <div className="video-placeholder">Wideo jeszcze sie przetwarza.</div>
+    return <div className="video-placeholder">Wideo jeszcze się przetwarza.</div>
   }
 
   if (lesson.primaryVideo?.status === 'FAILED') {
-    return <div className="video-placeholder error-state">Nie udalo sie przetworzyc wideo.</div>
+    return <div className="video-placeholder error-state">Nie udało się przetworzyć wideo.</div>
   }
 
   if (lesson.videoUrl) {

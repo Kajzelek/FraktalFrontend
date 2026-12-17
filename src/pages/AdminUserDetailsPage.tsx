@@ -1,3 +1,4 @@
+import { formatDate, formatPrice, formatWholePrice } from '../utils/format'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getUserEnrollments } from '../api/enrollmentApi'
@@ -50,7 +51,7 @@ export function AdminUserDetailsPage() {
       if(enrollmentsResult.status === 'fulfilled'){
         setEnrollments(enrollmentsResult.value)
       }else{
-        errors.push('Nie udalo sie pobrac dostepow uzytkownika.')
+        errors.push('Nie udało się pobrać dostępów użytkownika.')
       }
 
       if(ordersResult.status === 'fulfilled'){
@@ -59,7 +60,7 @@ export function AdminUserDetailsPage() {
         )
         setOrders(userOrders)
       }else{
-        errors.push('Nie udalo sie pobrac zamowien uzytkownika.')
+        errors.push('Nie udało się pobrać zamówień użytkownika.')
       }
 
       if(errors.length > 0){
@@ -71,18 +72,18 @@ export function AdminUserDetailsPage() {
       if (err instanceof ApiError)
         switch (err.status){
           case 401:
-          setError('Sesja wygasla. Zaloguj sie ponownie.')
+          setError('Sesja wygasła. Zaloguj się ponownie.')
           break
         case 403:
-          setError('Nie masz uprawnien do wyswietlenia tego uzytkownika.')
+          setError('Nie masz uprawnień do wyświetlenia tego użytkownika.')
           break
         case 404:
-          setError('Nie znaleziono uzytkownika.')
+          setError('Nie znaleziono użytkownika.')
           break
         default:
           setError(err.message)
         } else{
-          setError('Nie udalo sie pobrac szczegolow uzytkownika')
+          setError('Nie udało się pobrać szczegółów użytkownika')
         }
     } finally {
       setLoading(false)
@@ -90,7 +91,7 @@ export function AdminUserDetailsPage() {
   }
 
   if (!userId) {
-    return <div className="alert">Brak identyfikatora uzytkownika.</div>
+    return <div className="alert">Brak identyfikatora użytkownika.</div>
   }
 
   return (
@@ -98,31 +99,31 @@ export function AdminUserDetailsPage() {
       <div className="admin-heading-row">
         <div className="section-heading">
           <p className="eyebrow">Admin</p>
-          <h2>Szczegoly uzytkownika</h2>
+          <h2>Szczegóły użytkownika</h2>
         </div>
         <button type="button" className="secondary-button" onClick={() => navigate('/admin/users')}>
-          Wroc do uzytkownikow
+          Wróć do użytkowników
         </button>
       </div>
 
       {error && <div className="alert">{error}</div>}
 
       {loading && !user ? (
-        <p className="muted">Ladowanie uzytkownika...</p>
+        <p className="muted">Ładowanie użytkownika...</p>
       ) : user ? (
         <>
           <section className="dashboard-stats">
             <article>
-              <span>Dostepy</span>
+              <span>Dostępy</span>
               <strong>{enrollments.length}</strong>
             </article>
             <article>
-              <span>Zamowienia</span>
+              <span>Zamówienia</span>
               <strong>{orders.length}</strong>
             </article>
             <article>
-              <span>Przychod</span>
-              <strong>{totalAmount.toFixed(0)} zl</strong>
+              <span>Przychód</span>
+              <strong>{formatWholePrice(totalAmount)}</strong>
             </article>
           </section>
 
@@ -145,12 +146,12 @@ export function AdminUserDetailsPage() {
 
           <section className="content-grid">
             <div className="section-heading">
-              <p className="eyebrow">Dostepy</p>
-              <h2>Kursy uzytkownika</h2>
+              <p className="eyebrow">Dostępy</p>
+              <h2>Kursy użytkownika</h2>
             </div>
 
             {enrollments.length === 0 ? (
-              <p className="muted">Ten uzytkownik nie ma jeszcze dostepu do kursow.</p>
+              <p className="muted">Ten użytkownik nie ma jeszcze dostępu do kursów.</p>
             ) : (
               <div className="admin-table">
                 {enrollments.map((enrollment) => (
@@ -180,11 +181,11 @@ export function AdminUserDetailsPage() {
           <section className="content-grid">
             <div className="section-heading">
               <p className="eyebrow">Zakupy</p>
-              <h2>Zamowienia</h2>
+              <h2>Zamówienia</h2>
             </div>
 
             {orders.length === 0 ? (
-              <p className="muted">Ten uzytkownik nie ma jeszcze zamowien.</p>
+              <p className="muted">Ten użytkownik nie ma jeszcze zamówień.</p>
             ) : (
               <div className="orders-list">
                 {orders.map((order) => (
@@ -193,12 +194,12 @@ export function AdminUserDetailsPage() {
                       <div className="lesson-title-line">
                         <h3>{order.courseTitle}</h3>
                         <span className={getStatusClassName(order.status)}>{getStatusLabel(order.status)}</span>
-                        {order.accessGranted && <span className="status done">Dostep aktywny</span>}
+                        {order.accessGranted && <span className="status done">Dostęp aktywny</span>}
                       </div>
                       <div className="course-meta">
-                        <span>{order.amount.toFixed(2)} zl</span>
+                        <span>{formatPrice(order.amount)}</span>
                         <span>Utworzono: {formatDate(order.createdAt)}</span>
-                        <span>Oplacono: {order.paidAt ? formatDate(order.paidAt) : '-'}</span>
+                        <span>Opłacono: {order.paidAt ? formatDate(order.paidAt) : '-'}</span>
                       </div>
                     </div>
                     <div className="admin-row-actions">
@@ -217,7 +218,7 @@ export function AdminUserDetailsPage() {
           </section>
         </>
       ) : !error ?(
-        <p className="muted">Nie znaleziono uzytkownika.</p>
+        <p className="muted">Nie znaleziono użytkownika.</p>
       ) : null}
     </section>
   )
@@ -231,7 +232,7 @@ function getDisplayName(user: AdminUser) {
 function getStatusLabel(status: PaymentStatus) {
   switch (status) {
     case 'PAID':
-      return 'Oplacone'
+      return 'Opłacone'
     case 'PENDING':
       return 'Oczekuje'
     case 'CANCELLED':
@@ -251,14 +252,4 @@ function getStatusClassName(status: PaymentStatus) {
   }
 
   return 'status locked'
-}
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('pl-PL', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(value))
 }

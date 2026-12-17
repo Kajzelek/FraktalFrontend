@@ -42,7 +42,7 @@ export function AdminCourseEditPage() {
         price: course.price,
       })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac kursu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać kursu.')
     } finally {
       setLoading(false)
     }
@@ -63,7 +63,7 @@ export function AdminCourseEditPage() {
       await updateCourse(courseId, form, token)
       navigate('/admin/courses')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zapisac kursu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zapisać kursu.')
     } finally {
       setLoading(false)
     }

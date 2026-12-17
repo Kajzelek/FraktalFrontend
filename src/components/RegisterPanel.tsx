@@ -1,3 +1,4 @@
+import { AuthShowcase } from './AuthShowcase'
 import type { SubmitEvent } from 'react';
 import type { RegisterForm } from '../types/auth';
 import { Link } from 'react-router-dom';
@@ -18,17 +19,20 @@ export function RegisterPanel({
     onSubmit,
 }: RegisterPanelProps) {
     return (
-        <section className="login-panel">
+        <div className="auth-layout">
+<AuthShowcase />
+<section className="login-panel">
             <div>
                 <p className="eyebrow">Rejestracja</p>
                 <h2>Utwórz konto</h2>
+                <p className="muted">Konto jest bezpłatne. Kurs kupujesz dopiero wtedy, gdy zechcesz.</p>
             </div>
 
             {validationError && <div className="alert">{validationError}</div>}
 
             <form onSubmit={onSubmit}>
                 <label>
-                    Nazwa uzytkownika
+                    Nazwa użytkownika
                     <input
                         type="text"
                         value={form.username}
@@ -53,7 +57,7 @@ export function RegisterPanel({
                 </label>
 
                 <label>
-                    Haslo
+                    Hasło
                     <input
                         type="password"
                         value={form.password}
@@ -66,7 +70,7 @@ export function RegisterPanel({
                 </label>
 
                 <label>
-                    Powtorz haslo
+                    Powtórz hasło
                     <input
                         type="password"
                         value={form.confirmPassword}
@@ -79,12 +83,13 @@ export function RegisterPanel({
                 </label>
 
                 <button type="submit" disabled={loading}>
-                    {loading ? 'Tworzenie konta...' : 'Utworz konto'}
+                    {loading ? 'Tworzenie konta...' : 'Utwórz konto'}
                 </button>
             </form>
             <p className='auth-switch'>
-                Masz juz konto? <Link to="/login">Zaloguj sie</Link>
+                Masz już konto? <Link to="/login">Zaloguj się</Link>
             </p>
         </section>
+</div>
     )
 }

@@ -1,3 +1,4 @@
+import { AuthShowcase } from './AuthShowcase'
 import type { FormEvent } from 'react'
 import type { LoginForm } from '../types/auth'
 import { Link } from 'react-router-dom'
@@ -11,10 +12,13 @@ type LoginPanelProps = {
 
 export function LoginPanel({ form, loading, onFormChange, onSubmit }: LoginPanelProps) {
   return (
-    <section className="login-panel">
+    <div className="auth-layout">
+<AuthShowcase />
+<section className="login-panel">
       <div>
         <p className="eyebrow">Logowanie</p>
-        <h2>Wejdz do kursow</h2>
+        <h2>Witaj ponownie</h2>
+        <p className="muted">Zaloguj się, żeby wrócić do swoich kursów.</p>
       </div>
 
       <form onSubmit={onSubmit}>
@@ -30,7 +34,7 @@ export function LoginPanel({ form, loading, onFormChange, onSubmit }: LoginPanel
         </label>
 
         <label>
-          Haslo
+          Hasło
           <input
             type="password"
             value={form.password}
@@ -46,9 +50,10 @@ export function LoginPanel({ form, loading, onFormChange, onSubmit }: LoginPanel
       </form>
 
       <p className='auth-switch'>
-        Nie masz jeszcze konta? <Link to="/register">Utworz konto</Link>
+        Nie masz jeszcze konta? <Link to="/register">Utwórz konto</Link>
       </p>
 
     </section>
+</div>
   )
 }

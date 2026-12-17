@@ -14,6 +14,7 @@ import { AdminUsersPage } from './pages/AdminUsersPage'
 import { CourseDetailPage } from './pages/CourseDetailPage'
 import { CoursesPage } from './pages/CoursesPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { InfoPage } from './pages/InfoPage'
 import { LessonPage } from './pages/LessonPage'
 import { LoginPage } from './pages/LoginPage'
 import { MockPaymentPage } from './pages/MockPaymentPage'
@@ -28,6 +29,18 @@ function App() {
       <Route element={<AppLayout />}>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/regulamin"
+          element={<InfoPage title="Regulamin" description="Regulamin serwisu jest w przygotowaniu." />}
+        />
+        <Route
+          path="/polityka-prywatnosci"
+          element={<InfoPage title="Polityka prywatności" description="Polityka prywatności jest w przygotowaniu." />}
+        />
+        <Route
+          path="/kontakt"
+          element={<InfoPage title="Kontakt" description="Dane kontaktowe pojawią się wkrótce." />}
+        />
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardPage />} />

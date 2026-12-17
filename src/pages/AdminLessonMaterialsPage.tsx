@@ -69,7 +69,7 @@ export function AdminLessonMaterialsPage() {
       setForm({ ...emptyMaterial, position: materialList.length })
       setEditingMaterialId(null)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac materialow.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać materiałów.')
     } finally {
       setLoading(false)
     }
@@ -99,9 +99,9 @@ export function AdminLessonMaterialsPage() {
 
       setMaterials(sortMaterials(nextMaterials))
       resetForm(nextMaterials.length)
-      setSuccess(editing ? 'Material zostal zapisany.' : 'Material zostal dodany.')
+      setSuccess(editing ? 'Materiał został zapisany.' : 'Materiał został dodany.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie zapisac materialu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się zapisać materiału.')
     } finally {
       setLoading(false)
     }
@@ -109,7 +109,7 @@ export function AdminLessonMaterialsPage() {
 
   async function handleDelete(material: LessonMaterial) {
     const confirmed = window.confirm(
-      `Czy na pewno chcesz usunac material "${material.title}"? Tej operacji nie da sie cofnac.`,
+      `Czy na pewno chcesz usunąć materiał "${material.title}"? Tej operacji nie da się cofnąć.`,
     )
 
     if (!confirmed) {
@@ -128,9 +128,9 @@ export function AdminLessonMaterialsPage() {
       if (editingMaterialId === material.id) {
         resetForm(nextMaterials.length)
       }
-      setSuccess('Material zostal usuniety.')
+      setSuccess('Materiał został usunięty.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie usunac materialu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się usunąć materiału.')
     } finally {
       setLoading(false)
     }
@@ -158,7 +158,7 @@ export function AdminLessonMaterialsPage() {
   }
 
   if (!courseId || !chapterId || !lessonId) {
-    return <div className="alert">Brak identyfikatora kursu, rozdzialu lub lekcji.</div>
+    return <div className="alert">Brak identyfikatora kursu, rozdziału lub lekcji.</div>
   }
 
   return (
@@ -166,16 +166,16 @@ export function AdminLessonMaterialsPage() {
       <AdminBreadcrumbs
         items={[
           { label: 'Kursy', to: '/admin/courses' },
-          { label: course?.title ?? 'Rozdzialy', to: `/admin/courses/${courseId}/chapters` },
+          { label: course?.title ?? 'Rozdziały', to: `/admin/courses/${courseId}/chapters` },
           { label: chapter?.title ?? 'Lekcje', to: `/admin/courses/${courseId}/chapters/${chapterId}/lessons` },
-          { label: lesson?.title ?? 'Materialy' },
+          { label: lesson?.title ?? 'Materiały' },
         ]}
       />
 
       <div className="admin-heading-row">
         <div className="section-heading">
           <p className="eyebrow">Admin</p>
-          <h2>Materialy</h2>
+          <h2>Materiały</h2>
           <p className="muted">
             {[course?.title, chapter?.title, lesson?.title].filter(Boolean).join(' / ') || 'Wybrana lekcja'}
           </p>
@@ -185,7 +185,7 @@ export function AdminLessonMaterialsPage() {
           className="secondary-button"
           onClick={() => navigate(`/admin/courses/${courseId}/chapters/${chapterId}/lessons`)}
         >
-          Wroc do lekcji
+          Wróć do lekcji
         </button>
       </div>
 
@@ -195,16 +195,16 @@ export function AdminLessonMaterialsPage() {
       <AdminLessonMaterialForm
         value={form}
         loading={loading}
-        submitLabel={editingMaterialId ? 'Zapisz material' : 'Dodaj material'}
+        submitLabel={editingMaterialId ? 'Zapisz materiał' : 'Dodaj materiał'}
         onChange={setForm}
         onSubmit={(event) => void handleSubmit(event)}
         onCancel={editingMaterialId ? resetForm : undefined}
       />
 
       {loading && materials.length === 0 ? (
-        <p className="muted">Ladowanie materialow...</p>
+        <p className="muted">Ładowanie materiałów...</p>
       ) : materials.length === 0 ? (
-        <p className="muted">Ta lekcja nie ma jeszcze materialow.</p>
+        <p className="muted">Ta lekcja nie ma jeszcze materiałów.</p>
       ) : (
         <div className="admin-table">
           {sortMaterials(materials).map((material) => (
@@ -229,7 +229,7 @@ export function AdminLessonMaterialsPage() {
               <div className="admin-row-actions">
                 {material.url && (
                   <a className="button-link secondary-link" href={material.url} target="_blank" rel="noreferrer">
-                    Otworz
+                    Otwórz
                   </a>
                 )}
                 <button
@@ -241,7 +241,7 @@ export function AdminLessonMaterialsPage() {
                   Edytuj
                 </button>
                 <button type="button" disabled={loading} onClick={() => void handleDelete(material)}>
-                  Usun
+                  Usuń
                 </button>
               </div>
             </article>

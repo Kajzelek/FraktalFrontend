@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getCourseContent } from '../api/courseApi'
+import { checkoutCourse } from '../api/paymentApi'
 import { useAuth } from '../auth/AuthContext'
 import { CourseDetail } from '../components/CourseDetail'
 import type { CourseContent } from '../types/course'
@@ -13,6 +14,8 @@ export function CourseDetailPage() {
   const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(() => new Set())
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [buying, setBuying] = useState(false)
+  const [buyError, setBuyError] = useState('')
 
   useEffect(() => {
     if (courseId) {
@@ -29,9 +32,22 @@ export function CourseDetailPage() {
       setCourse(content)
       setCompletedLessonIds(getCompletedLessonIds(content))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Nie udalo sie pobrac kursu.')
+      setError(err instanceof Error ? err.message : 'Nie udało się pobrać kursu.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function buyCourse(id: string) {
+    setBuying(true)
+    setBuyError('')
+
+    try {
+      const payment = await checkoutCourse(id, token)
+      window.location.assign(payment.paymentUrl)
+    } catch (err) {
+      setBuyError(err instanceof Error ? err.message : 'Nie udało się rozpocząć płatności.')
+      setBuying(false)
     }
   }
 
@@ -44,17 +60,22 @@ export function CourseDetailPage() {
   }
 
   if (!course) {
-    return <p className="muted">Ladowanie kursu...</p>
+    return <p className="muted">Ładowanie kursu...</p>
   }
 
   return (
-    <CourseDetail
-      course={course}
-      loading={loading}
-      completedLessonIds={completedLessonIds}
-      onBack={() => navigate('/courses')}
-      onOpenLesson={(lessonId) => navigate(`/lessons/${lessonId}`)}
-    />
+    <>
+      {buyError && <div className="alert">{buyError}</div>}
+      <CourseDetail
+        course={course}
+        loading={loading}
+        buying={buying}
+        completedLessonIds={completedLessonIds}
+        onBack={() => navigate('/courses')}
+        onBuy={() => void buyCourse(course.id)}
+        onOpenLesson={(lessonId) => navigate(`/lessons/${lessonId}`)}
+      />
+    </>
   )
 }
 

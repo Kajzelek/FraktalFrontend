@@ -17,8 +17,8 @@ export function LoginPage() {
   const location = useLocation()
   const state = location.state as LocationState | null
   const [form, setForm] = useState<LoginForm>({
-    email: 'student@fraktal.pl',
-    password: 'Student123!',
+    email: '',
+    password: '',
   })
 
   if (isAuthenticated) {
