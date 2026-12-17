@@ -17,6 +17,8 @@ const emptyLesson: LessonFormRequest = {
   description: '',
   position: 0,
   videoUrl: '',
+  videoProvider: 'CLOUDFLARE_STREAM',
+  videoAssetId: '',
   pdfUrl: '',
   free: false,
   durationMinutes: null,
@@ -134,6 +136,8 @@ export function AdminLessonsPage() {
       description: lesson.description ?? '',
       position: lesson.position,
       videoUrl: lesson.videoUrl ?? '',
+      videoProvider: lesson.videoProvider ?? (lesson.videoUrl ? 'EXTERNAL_URL' : 'CLOUDFLARE_STREAM'),
+      videoAssetId: lesson.videoAssetId ?? '',
       pdfUrl: lesson.pdfUrl ?? '',
       free: lesson.free,
       durationMinutes: lesson.durationMinutes,
@@ -207,7 +211,7 @@ export function AdminLessonsPage() {
                 <MathText text={lesson.description} />
                 <div className="course-meta">
                   <span>{lesson.durationMinutes ?? 0} min</span>
-                  <span>{lesson.videoUrl ? 'Wideo' : 'Brak wideo'}</span>
+                  <span>{describeVideo(lesson)}</span>
                   <span>{lesson.pdfUrl ? 'PDF' : 'Brak PDF'}</span>
                 </div>
               </div>
@@ -246,14 +250,34 @@ export function AdminLessonsPage() {
   )
 }
 
-function normalizeRequest(request: LessonFormRequest) {
+function normalizeRequest(request: LessonFormRequest): LessonFormRequest {
+  const cloudflare = request.videoProvider === 'CLOUDFLARE_STREAM'
+  const videoAssetId = request.videoAssetId.trim()
+  const videoUrl = request.videoUrl.trim()
+
   return {
     ...request,
     title: request.title.trim(),
     description: request.description.trim(),
-    videoUrl: request.videoUrl.trim(),
+    // Bez wklejonego ID nie ruszamy wideo z Cloudflare; pusty link = lekcja bez wideo.
+    videoProvider: cloudflare && !videoAssetId ? 'EXTERNAL_URL' : request.videoProvider,
+    videoAssetId: cloudflare ? videoAssetId : '',
+    videoUrl: cloudflare ? '' : videoUrl,
     pdfUrl: request.pdfUrl.trim(),
   }
+}
+
+function describeVideo(lesson: AdminLesson) {
+  if (lesson.videoProvider === 'CLOUDFLARE_STREAM') {
+    if (lesson.videoStatus === 'PROCESSING') {
+      return 'Wideo Cloudflare: przetwarza się'
+    }
+    if (lesson.videoStatus === 'FAILED') {
+      return 'Wideo Cloudflare: błąd'
+    }
+    return 'Wideo Cloudflare'
+  }
+  return lesson.videoUrl ? 'Wideo (link)' : 'Brak wideo'
 }
 
 function sortLessons(lessons: AdminLesson[]) {

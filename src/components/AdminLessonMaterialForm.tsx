@@ -17,6 +17,10 @@ type AdminLessonMaterialFormProps = {
 
 const materialTypes: MaterialType[] = ['VIDEO', 'PDF', 'LINK', 'ATTACHMENT']
 const providers: MaterialProvider[] = ['EXTERNAL_URL', 'CLOUDFLARE_STREAM']
+const providerLabels: Record<MaterialProvider, string> = {
+  EXTERNAL_URL: 'Link zewnętrzny',
+  CLOUDFLARE_STREAM: 'Cloudflare Stream',
+}
 const statuses: MaterialStatus[] = ['READY', 'PROCESSING', 'FAILED']
 
 export function AdminLessonMaterialForm({
@@ -55,7 +59,7 @@ export function AdminLessonMaterialForm({
         </label>
 
         <label>
-          Provider
+          Źródło
           <select
             value={value.provider}
             onChange={(event) => onChange({ ...value, provider: event.target.value as MaterialProvider })}
@@ -63,7 +67,7 @@ export function AdminLessonMaterialForm({
           >
             {providers.map((provider) => (
               <option key={provider} value={provider}>
-                {provider}
+                {providerLabels[provider]}
               </option>
             ))}
           </select>
@@ -95,11 +99,12 @@ export function AdminLessonMaterialForm({
       </label>
 
       <label>
-        Provider asset ID
+        ID wideo z Cloudflare
         <input
           value={value.providerAssetId ?? ''}
           onChange={(event) => onChange({ ...value, providerAssetId: event.target.value })}
-          placeholder="np. Cloudflare Stream ID"
+          placeholder="Video ID z panelu Cloudflare Stream (tylko dla źródła Cloudflare)"
+          spellCheck={false}
         />
       </label>
 

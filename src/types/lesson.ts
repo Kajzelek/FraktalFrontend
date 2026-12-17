@@ -51,6 +51,9 @@ export type AdminLesson = {
   free: boolean
   durationMinutes: number | null
   chapterId: string
+  videoProvider: MaterialProvider | null
+  videoAssetId: string | null
+  videoStatus: MaterialStatus | null
 }
 
 export type LessonFormRequest = {
@@ -58,6 +61,8 @@ export type LessonFormRequest = {
   description: string
   position: number
   videoUrl: string
+  videoProvider: MaterialProvider
+  videoAssetId: string
   pdfUrl: string
   free: boolean
   durationMinutes: number | null
