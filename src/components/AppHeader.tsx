@@ -14,6 +14,12 @@ const studentLinks = [
   { to: '/orders', label: 'Zakupy' },
 ]
 
+const guestLinks = [
+  { to: '/courses', label: 'Kursy' },
+  { to: '/#jak-to-dziala', label: 'Jak to działa' },
+  { to: '/#faq', label: 'FAQ' },
+]
+
 const adminLinks = [
   { to: '/admin/courses', label: 'Kursy' },
   { to: '/admin/orders', label: 'Sprzedaż' },
@@ -28,7 +34,7 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
 
   useEffect(() => {
     setMenuOpen(false)
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
   const displayName = user
     ? `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim() || user.username || user.email
@@ -37,22 +43,22 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Logo to={user ? '/dashboard' : '/login'} />
+        <Logo to={user ? '/dashboard' : '/'} />
 
-        {user ? (
-          <>
-            <button
-              type="button"
-              className="menu-toggle"
-              aria-expanded={menuOpen}
-              aria-controls="main-navigation"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <span className="menu-toggle-bars" aria-hidden="true" />
-              <span className="visually-hidden">Menu</span>
-            </button>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="menu-toggle-bars" aria-hidden="true" />
+          <span className="visually-hidden">Menu</span>
+        </button>
 
-            <div className={menuOpen ? 'header-menu open' : 'header-menu'} id="main-navigation">
+        <div className={menuOpen ? 'header-menu open' : 'header-menu'} id="main-navigation">
+          {user ? (
+            <>
               <nav className="main-nav" aria-label="Nawigacja główna">
                 {studentLinks.map((link) => (
                   <NavLink key={link.to} to={link.to} className="nav-link">
@@ -60,7 +66,10 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
                   </NavLink>
                 ))}
                 {isAdmin && (
-                  <NavLink to="/admin/courses" className={() => (inAdminArea ? 'nav-link nav-link-admin active' : 'nav-link nav-link-admin')}>
+                  <NavLink
+                    to="/admin/courses"
+                    className={() => (inAdminArea ? 'nav-link nav-link-admin active' : 'nav-link nav-link-admin')}
+                  >
                     Administracja
                   </NavLink>
                 )}
@@ -78,18 +87,34 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
                   Wyloguj
                 </button>
               </div>
-            </div>
-          </>
-        ) : (
-          <div className="guest-actions">
-            <Link to="/login" className="button-link secondary-link">
-              Zaloguj się
-            </Link>
-            <Link to="/register" className="button-link accent-link">
-              Załóż konto
-            </Link>
-          </div>
-        )}
+            </>
+          ) : (
+            <>
+              <nav className="main-nav" aria-label="Nawigacja główna">
+                {guestLinks.map((link) =>
+                  link.to.includes('#') ? (
+                    <Link key={link.to} to={link.to} className="nav-link">
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <NavLink key={link.to} to={link.to} className="nav-link">
+                      {link.label}
+                    </NavLink>
+                  ),
+                )}
+              </nav>
+
+              <div className="guest-actions">
+                <Link to="/login" className="button-link secondary-link">
+                  Zaloguj się
+                </Link>
+                <Link to="/register" className="button-link accent-link">
+                  Załóż konto
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
       {isAdmin && inAdminArea && (

@@ -1,7 +1,7 @@
 import { AuthShowcase } from './AuthShowcase'
 import type { SubmitEvent } from 'react';
 import type { RegisterForm } from '../types/auth';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom'
 
 type RegisterPanelProps = {
     form: RegisterForm
@@ -18,6 +18,7 @@ export function RegisterPanel({
     onFormChange,
     onSubmit,
 }: RegisterPanelProps) {
+  const location = useLocation()
     return (
         <div className="auth-layout">
 <AuthShowcase />
@@ -87,7 +88,7 @@ export function RegisterPanel({
                 </button>
             </form>
             <p className='auth-switch'>
-                Masz już konto? <Link to="/login">Zaloguj się</Link>
+                Masz już konto? <Link to="/login" state={location.state}>Zaloguj się</Link>
             </p>
         </section>
 </div>

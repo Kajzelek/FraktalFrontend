@@ -32,3 +32,29 @@ export function formatCoursePrice(value: number) {
 export function formatDate(value: string) {
   return dateFormatter.format(new Date(value))
 }
+
+export function pluralize(count: number, one: string, few: string, many: string) {
+  if (count === 1) {
+    return one
+  }
+
+  const lastDigit = count % 10
+  const lastTwoDigits = count % 100
+
+  if (lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)) {
+    return few
+  }
+
+  return many
+}
+
+export function formatDuration(minutes: number) {
+  const hours = Math.floor(minutes / 60)
+  const rest = minutes % 60
+
+  if (hours === 0) {
+    return `${rest} min`
+  }
+
+  return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`
+}
