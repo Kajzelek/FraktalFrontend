@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { LoginPanel } from '../components/LoginPanel'
 import type { LoginForm } from '../types/auth'
+
+// Tylko w trybie deweloperskim: w buildzie produkcyjnym import.meta.env.DEV to false i moduł nie trafia do paczki.
+const DevQuickLogin = import.meta.env.DEV ? lazy(() => import('../components/DevQuickLogin')) : null
 
 type LocationState = {
   from?: {
@@ -25,11 +28,29 @@ export function LoginPage() {
     return <Navigate to={state?.from?.pathname ?? '/dashboard'} replace />
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    await login(form)
+  async function loginAndRedirect(credentials: LoginForm) {
+    await login(credentials)
     navigate(state?.from?.pathname ?? '/dashboard', { replace: true })
   }
 
-  return <LoginPanel form={form} loading={loading} onFormChange={setForm} onSubmit={(event) => void handleSubmit(event)} />
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    await loginAndRedirect(form)
+  }
+
+  return (
+    <LoginPanel
+      form={form}
+      loading={loading}
+      onFormChange={setForm}
+      onSubmit={(event) => void handleSubmit(event)}
+      extra={
+        DevQuickLogin && (
+          <Suspense fallback={null}>
+            <DevQuickLogin disabled={loading} onLogin={loginAndRedirect} />
+          </Suspense>
+        )
+      }
+    />
+  )
 }
