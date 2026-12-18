@@ -1,5 +1,5 @@
 import { AuthShowcase } from './AuthShowcase'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import type { LoginForm } from '../types/auth'
 import { Link, useLocation } from 'react-router-dom'
 
@@ -8,9 +8,10 @@ type LoginPanelProps = {
   loading: boolean
   onFormChange: (form: LoginForm) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  extra?: ReactNode
 }
 
-export function LoginPanel({ form, loading, onFormChange, onSubmit }: LoginPanelProps) {
+export function LoginPanel({ form, loading, onFormChange, onSubmit, extra }: LoginPanelProps) {
   const location = useLocation()
   return (
     <div className="auth-layout">
@@ -54,6 +55,7 @@ export function LoginPanel({ form, loading, onFormChange, onSubmit }: LoginPanel
         Nie masz jeszcze konta? <Link to="/register" state={location.state}>Utwórz konto</Link>
       </p>
 
+      {extra}
     </section>
 </div>
   )
