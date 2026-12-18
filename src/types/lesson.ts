@@ -33,6 +33,7 @@ export type LessonPlayer = {
   primaryVideo: LessonMaterial | null
   primaryPdf: LessonMaterial | null
   materials: LessonMaterial[]
+  hasQuiz: boolean
 }
 
 export type LessonProgress = {

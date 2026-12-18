@@ -1,10 +1,12 @@
 import type { CourseContent } from '../types/course'
 import type { LessonPlayer } from '../types/lesson'
 import { CourseOutline } from './CourseOutline'
+import { LessonQuiz } from './LessonQuiz'
 import { MathText } from './MathText'
 
 type LessonPlayerViewProps = {
   lesson: LessonPlayer
+  token: string
   course: CourseContent | null
   completedLessonIds: Set<string>
   loading: boolean
@@ -17,6 +19,7 @@ type LessonPlayerViewProps = {
 
 export function LessonPlayerView({
   lesson,
+  token,
   course,
   completedLessonIds,
   loading,
@@ -50,6 +53,11 @@ export function LessonPlayerView({
                 <div className="detail-stats">
                   {lesson.free && <span>Darmowa lekcja</span>}
                   {lesson.durationMinutes ? <span>{lesson.durationMinutes} min</span> : null}
+                  {lesson.hasQuiz && (
+                    <a className="quiz-jump" href="#zadania">
+                      Zadania do lekcji ↓
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -101,6 +109,8 @@ export function LessonPlayerView({
               </button>
             </div>
           </article>
+
+          {lesson.hasQuiz && <LessonQuiz lessonId={lesson.lessonId} token={token} />}
         </div>
 
         {course && (

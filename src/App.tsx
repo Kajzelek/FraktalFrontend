@@ -7,6 +7,7 @@ import { AdminCourseCreatePage } from './pages/AdminCourseCreatePage'
 import { AdminCourseEditPage } from './pages/AdminCourseEditPage'
 import { AdminCoursesPage } from './pages/AdminCoursesPage'
 import { AdminLessonMaterialsPage } from './pages/AdminLessonMaterialsPage'
+import { AdminLessonQuizPage } from './pages/AdminLessonQuizPage'
 import { AdminLessonsPage } from './pages/AdminLessonsPage'
 import { AdminOrdersPage } from './pages/AdminOrdersPage'
 import { AdminUserDetailsPage } from './pages/AdminUserDetailsPage'
@@ -65,6 +66,10 @@ function App() {
             <Route
               path="/admin/courses/:courseId/chapters/:chapterId/lessons/:lessonId/materials"
               element={<AdminLessonMaterialsPage />}
+            />
+            <Route
+              path="/admin/courses/:courseId/chapters/:chapterId/lessons/:lessonId/quiz"
+              element={<AdminLessonQuizPage />}
             />
           </Route>
         </Route>

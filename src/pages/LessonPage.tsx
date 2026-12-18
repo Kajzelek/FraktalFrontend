@@ -98,6 +98,7 @@ export function LessonPage() {
   return (
     <LessonPlayerView
       lesson={lesson}
+      token={token}
       course={course}
       completedLessonIds={completedLessonIds}
       loading={loading}
