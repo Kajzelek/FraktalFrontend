@@ -231,6 +231,14 @@ export function AdminLessonsPage() {
                   type="button"
                   className="secondary-button"
                   disabled={loading}
+                  onClick={() => navigate(`/admin/courses/${courseId}/chapters/${chapterId}/lessons/${lesson.id}/quiz`)}
+                >
+                  Quiz
+                </button>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  disabled={loading}
                   onClick={() => navigate(`/lessons/${lesson.id}`)}
                 >
                   Podgląd
